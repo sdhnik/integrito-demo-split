@@ -47,6 +47,8 @@ export type SpiralBakeInput = {
    * rings from the responsive count without redistributing radii.
    */
   ringCountSubtract?: number;
+  /** Final CTA: put the spiral centre in the middle of the canvas. */
+  centered?: boolean;
 };
 
 export type SpiralBakeResult = {
@@ -104,6 +106,7 @@ export function bakeSpiralLayers({
   settings,
   phrases,
   ringCountSubtract = 0,
+  centered = false,
 }: SpiralBakeInput): SpiralBakeResult {
   // Base outer radius for the 10-ring core — not redistributed when extras are added.
   const baseRadius = Math.max(12, Math.min(height * 0.46 - 18, width * 0.48 - 18));
@@ -150,6 +153,7 @@ export function bakeSpiralLayers({
     : Math.min(0.74, Math.max(0.58, 0.70 - extra * 0.035 + narrowT * 0.06));
   let centerX = Math.min(width * centerBias, width - totalRadius * 0.48);
   centerX = Math.max(totalRadius * 0.38, centerX);
+  if (centered) centerX = width / 2;
   const centerY = height / 2;
 
   const layerSize = Math.ceil(totalRadius * 2 + 36);

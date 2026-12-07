@@ -137,9 +137,10 @@
     opacity: 0.3;
   }
 
+  /* Tablet: pull the oversized paint left so the spiral centre lands ~75vw, in view */
   .spiral-background__canvas {
     top: -10%;
-    left: 12%;
+    left: -36%;
     width: 152vw;
     height: 124%;
   }
@@ -197,5 +198,39 @@
     left: 4%;
     width: 152vw;
     height: 118%;
+  }
+}
+
+/* Final CTA: same spiral as the first screen, centred behind the copy (not sticky) */
+.spiral-background.spiral-background--finale {
+  position: absolute;
+  inset: 0;
+  top: 0;
+  height: 100%;
+  opacity: 0.4;
+  -webkit-mask-image: radial-gradient(circle farthest-side, #00000040 0%, #0000008c 22%, #000 42%, #000 85%, transparent 100%);
+  mask-image: radial-gradient(circle farthest-side, #00000040 0%, #0000008c 22%, #000 42%, #000 85%, transparent 100%);
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
+
+[data-theme="dark"] .spiral-background.spiral-background--finale {
+  opacity: 0.5;
+}
+
+/* Oversized canvas so the rings run past the section edges */
+.spiral-background--finale .spiral-background__canvas {
+  top: -45%;
+  left: -15%;
+  width: 130%;
+  height: 190%;
+}
+
+@media (max-width: 760px) {
+  .spiral-background--finale .spiral-background__canvas {
+    top: -25%;
+    left: -60%;
+    width: 220%;
+    height: 150%;
   }
 }

@@ -52,3 +52,13 @@
     line-height: 56px;
   }
 }
+
+@media (max-width: 599px) {
+  .how-it-works__header {
+    padding-block-end: var(--space-5);
+  }
+
+  .how-it-works .how-it-works-step {
+    margin-top: var(--space-6);
+  }
+}

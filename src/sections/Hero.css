@@ -25,6 +25,7 @@
   font-weight: var(--weight-regular);
   letter-spacing: -0.01em;
   line-height: var(--leading-editorial);
+  max-width: 36rem;
   /* Color: .editorial-lede → --color-text-muted */
 }
 

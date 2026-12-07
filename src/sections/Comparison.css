@@ -1,0 +1,287 @@
+.comparison__scroll {
+  overflow-x: auto;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-elevated);
+}
+
+.comparison__table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.comparison__table th,
+.comparison__table td {
+  padding: var(--space-4);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.comparison__table thead th {
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+}
+
+.comparison__table tbody th {
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.comparison__table td {
+  color: var(--color-text-muted);
+}
+
+.comparison__table td:nth-of-type(1),
+.comparison__table td:nth-of-type(2) {
+  min-width: 7.5rem;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.comparison__table td:nth-of-type(3) {
+  min-width: 9rem;
+}
+
+
+
+.comparison__table th.comparison__feat-head {
+  white-space: nowrap;
+  width: 4.75rem;
+  text-align: center;
+}
+
+.comparison__table td.comparison__feat {
+  text-align: center;
+  vertical-align: top;
+}
+
+.comparison__tick {
+  display: inline-block;
+  vertical-align: top;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--color-brand);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.comparison__no {
+  display: inline-block;
+  line-height: 20px;
+  color: var(--color-border);
+}
+
+
+.comparison__table td.comparison__chips,
+.comparison__langs-full {
+  display: none;
+}
+
+.comparison__table tbody tr:last-child th,
+.comparison__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.comparison__table tr.is-us th,
+.comparison__table tr.is-us td {
+  background: color-mix(in srgb, var(--color-brand) 8%, var(--color-bg-elevated));
+  color: var(--color-text);
+}
+
+.comparison__table tr.is-us th {
+  color: var(--color-brand);
+  box-shadow: inset 3px 0 0 var(--color-brand);
+}
+
+/* Tablet and up: head and the Integrito row stick while scrolling down */
+@media (min-width: 768px) {
+  .comparison__table {
+    --cmp-top: 0px;
+  }
+
+  .comparison__table thead th {
+    position: sticky;
+    top: var(--cmp-top);
+    z-index: 3;
+  }
+
+  .comparison__table tr.is-us > * {
+    position: sticky;
+    top: calc(var(--cmp-top) + var(--cmp-head-h, 72px));
+    z-index: 2;
+    box-shadow: 0 1px 0 var(--color-border);
+  }
+}
+
+/* Desktop: the table fits, so it sticks to the page under the site header */
+@media (min-width: 1200px) {
+  .comparison__scroll {
+    overflow: clip;
+  }
+
+  .comparison__table {
+    --cmp-top: var(--header-height);
+  }
+}
+
+/* Tablet: the table scrolls sideways, so it gets its own scroll box */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .comparison__scroll {
+    max-height: calc(100svh - var(--header-height) - 2rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Tablet and up: detector names stay visible while the table scrolls sideways */
+@media (min-width: 768px) {
+  .comparison__table thead th:first-child,
+  .comparison__table tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--color-bg-elevated);
+    box-shadow: inset -1px 0 0 var(--color-border);
+  }
+
+  .comparison__table thead th:first-child {
+    z-index: 4;
+    background: var(--color-bg);
+  }
+
+  .comparison__table tr.is-us th {
+    z-index: 3;
+  }
+
+  .comparison__table tr.is-us th {
+    box-shadow: inset 3px 0 0 var(--color-brand), inset -1px 0 0 var(--color-border), 0 1px 0 var(--color-border);
+  }
+}
+
+.comparison__note {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  color: var(--color-text-muted);
+}
+
+/* Phone: each detector becomes a card with labelled rows */
+@media (max-width: 767px) {
+  .comparison__scroll {
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+
+  .comparison__table {
+    min-width: 0;
+  }
+
+  .comparison__table thead {
+    display: none;
+  }
+
+  .comparison__table,
+  .comparison__table tbody {
+    display: block;
+  }
+
+  .comparison__table tr {
+    display: grid;
+    margin-bottom: var(--space-3);
+    padding: var(--space-2) var(--space-4) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-elevated);
+  }
+
+  .comparison__table tr.is-us {
+    border-color: var(--color-brand);
+    background: color-mix(in srgb, var(--color-brand) 6%, var(--color-bg-elevated));
+  }
+
+  .comparison__table tbody th,
+  .comparison__table td,
+  .comparison__table tr.is-us th,
+  .comparison__table tr.is-us td {
+    padding: var(--space-2) 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .comparison__table tbody th {
+    font-size: 18px;
+    padding-bottom: var(--space-3);
+  }
+
+  .comparison__table td {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--space-3);
+    white-space: normal !important;
+  }
+
+  .comparison__table td.comparison__feat,
+  .comparison__langs-short {
+    display: none;
+  }
+
+  .comparison__langs-full {
+    display: inline;
+  }
+
+
+  .comparison__table td.comparison__chips {
+    display: grid;
+    order: 1;
+  }
+
+
+
+  .comparison__chips span {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .comparison__chips i {
+    padding: 2px 10px;
+    font-style: normal;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border-radius: 999px;
+  }
+
+  .comparison__table td::before {
+    content: attr(data-label);
+    font-size: var(--text-meta);
+    line-height: 20px;
+    color: var(--color-text-muted);
+  }
+}
+
+/* Light vertical rules between columns (the sticky first column has its own) */
+@media (min-width: 768px) {
+  .comparison__table th:not(:first-child),
+  .comparison__table td:not(.comparison__chips) {
+    border-left: var(--border-width) solid color-mix(in srgb, var(--color-border) 55%, transparent);
+  }
+
+  .comparison__table tr > :nth-child(2) {
+    border-left: 0;
+  }
+}

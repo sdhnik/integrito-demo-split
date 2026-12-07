@@ -62,6 +62,8 @@
    * Runtime sets --header-height in px from rendered Header geometry.
    */
   --header-height: 3.5rem;
+  /* Stacked layouts: section rhythm instead of 100svh viewport blocks */
+  --section-pad-y: var(--space-10);
 
   /* Light theme (active) */
   --color-bg: #f8f8f7;
@@ -86,6 +88,22 @@
   --color-debug-right-bg: rgba(168, 85, 247, 0.2);
   --color-debug-right-fg: #5b21b6;
   --color-debug-right-border: rgba(126, 34, 206, 0.55);
+}
+
+/* Responsive shell — tablet 40px, phone 20px side insets */
+@media (max-width: 1199px) {
+  :root {
+    --shell-pad-x: 2.5rem;
+    --split-gap: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --shell-pad-x: 1.25rem;
+    --section-pad-y: var(--space-8);
+    --step-gap: var(--space-6);
+  }
 }
 
 [data-theme="dark"] {

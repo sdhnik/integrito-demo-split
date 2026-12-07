@@ -1,0 +1,68 @@
+.integrations__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.integrations__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+}
+
+.integrations__icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-3);
+  padding: 8px;
+  box-sizing: border-box;
+  fill: none;
+  stroke: var(--color-brand);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  background: color-mix(in srgb, var(--color-brand) 10%, transparent);
+  border-radius: var(--radius-md);
+  overflow: visible;
+}
+
+.integrations__title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.integrations__body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+@media (max-width: 1199px) {
+  .integrations__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .integrations__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .integrations__card {
+    padding: var(--space-5);
+  }
+
+  .integrations__title {
+    font-size: 18px;
+    line-height: 26px;
+  }
+}

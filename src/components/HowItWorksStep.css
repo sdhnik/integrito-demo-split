@@ -16,6 +16,8 @@
   /* Shared accent + family from .editorial-numeral */
   font-size: 40px;
   line-height: 40px;
+  /* Same column width for 01 / 02 / 03 so headings align */
+  width: 1.3em;
 }
 
 .how-it-works-step__copy {
@@ -69,5 +71,28 @@
   .how-it-works-step__heading {
     font-size: 40px;
     line-height: 48px;
+  }
+}
+
+/* Phone: numeral sits above the heading, copy uses the full column */
+@media (max-width: 599px) {
+  .how-it-works-step {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-2);
+  }
+
+  .how-it-works-step__number {
+    width: auto;
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .how-it-works-step__heading {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .how-it-works-step__description {
+    margin-top: var(--space-3);
   }
 }

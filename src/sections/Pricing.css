@@ -1,0 +1,198 @@
+.pricing__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--space-8);
+}
+
+.pricing__header .section__header {
+  margin: 0;
+}
+
+.pricing__toggle {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 999px;
+}
+
+.pricing__toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 0 var(--space-5);
+  font: var(--weight-semibold) 15px/20px var(--font-sans);
+  color: var(--color-text-muted);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.pricing__toggle button[aria-pressed="true"] {
+  color: var(--color-text);
+  background: var(--color-bg-elevated);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.pricing__save {
+  padding: 1px 8px;
+  font-size: 12px;
+  color: var(--color-brand);
+  background: color-mix(in srgb, var(--color-brand) 12%, transparent);
+  border-radius: 999px;
+}
+
+.pricing__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-items: stretch;
+}
+
+.pricing__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
+}
+
+.pricing__card.is-featured {
+  border: 2px solid var(--color-brand);
+  box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--color-brand) 60%, transparent);
+}
+
+.pricing__badge {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
+  padding: 2px 10px;
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent-contrast);
+  background: var(--color-brand);
+  border-radius: 999px;
+}
+
+.pricing__name {
+  margin: 0;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: var(--weight-semibold);
+}
+
+.pricing__blurb {
+  margin: var(--space-2) 0 var(--space-5);
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-text-muted);
+}
+
+.pricing__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-5);
+}
+
+.pricing__amount {
+  font-size: 48px;
+  line-height: 52px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pricing__per {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.pricing__cta {
+  min-height: 48px;
+  margin-bottom: var(--space-6);
+  font: var(--weight-semibold) var(--text-body) / 20px var(--font-sans);
+  color: var(--color-text);
+  background: transparent;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.is-featured .pricing__cta {
+  color: var(--color-accent-contrast);
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+}
+
+.pricing__features {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-5) 0 0;
+  list-style: none;
+  border-top: var(--border-width) solid var(--color-border);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.pricing__features li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.pricing__features li::before {
+  content: "";
+  width: 10px;
+  height: 6px;
+  margin: 6px 0 0 3px;
+  border-left: 2px solid var(--color-brand);
+  border-bottom: 2px solid var(--color-brand);
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 1023px) {
+  .pricing__grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+
+  .pricing__card.is-featured {
+    order: -1;
+  }
+}
+
+@media (max-width: 599px) {
+  .pricing__header {
+    margin-bottom: var(--space-6);
+  }
+
+  .pricing__toggle {
+    width: 100%;
+  }
+
+  .pricing__toggle button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .pricing__card {
+    padding: var(--space-5);
+  }
+
+  .pricing__badge {
+    top: var(--space-5);
+    right: var(--space-5);
+  }
+}

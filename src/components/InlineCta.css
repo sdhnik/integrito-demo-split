@@ -1,0 +1,87 @@
+.inline-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+  padding: var(--space-5) var(--space-6);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-elevated);
+}
+
+.inline-cta__copy {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.inline-cta__title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+.inline-cta__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-text-muted);
+}
+
+.inline-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  flex: none;
+  height: 48px;
+  padding: 0 var(--space-6);
+  font: inherit;
+  font-size: 16px;
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent-contrast);
+  background: var(--color-accent);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.inline-cta__btn:hover {
+  background: var(--color-accent-hover);
+}
+
+.inline-cta__btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.inline-cta__btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.inline-cta__btn:hover svg {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 599px) {
+  .inline-cta {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-5);
+    margin-top: var(--space-6);
+  }
+
+  .inline-cta__btn {
+    width: 100%;
+  }
+}

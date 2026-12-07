@@ -1002,4 +1002,63 @@
   .detector-composer__clear {
     padding: 5px 0;
   }
+
+  /* Result summary: score above verdict so the label never breaks mid-phrase */
+  .detector-composer__result-score-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-2);
+  }
+
+  .detector-composer__result-score {
+    font-size: 36px;
+    line-height: 40px;
+  }
+}
+
+/*
+  Phone (<600px) — compact editor, tools on one line, full-width primary action.
+  Overrides the earlier 760/480 tweaks for the toolbar.
+*/
+@media (max-width: 599px) {
+  .detector-composer__prompt {
+    height: clamp(220px, 34svh, 300px);
+    padding: 14px 16px 16px;
+  }
+
+  /* Result needs room for score + a few highlighted lines */
+  .detector-composer.is-demo-result:not(.is-expanded) .detector-composer__prompt {
+    height: clamp(420px, 62svh, 520px);
+  }
+
+  .detector-composer__toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .detector-composer__tools {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .detector-composer__count,
+  .detector-composer__count.has-divider {
+    order: 0;
+    flex-basis: auto;
+    padding-left: 0;
+    border-left: 0;
+    white-space: nowrap;
+  }
+
+  .detector-composer__detect {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 18px;
+  }
+
+  .detector-composer__footnote {
+    justify-content: center;
+    text-align: center;
+  }
 }

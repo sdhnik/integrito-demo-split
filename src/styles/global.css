@@ -1,6 +1,7 @@
 @import "./reset.css";
 @import "./tokens.css";
 @import "./editorial.css";
+@import "./sections.css";
 
 html {
   background-color: var(--color-bg);

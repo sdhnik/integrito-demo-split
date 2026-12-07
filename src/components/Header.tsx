@@ -23,6 +23,25 @@ const NAV_ITEMS = [
 function Header() {
   const headerRef = useRef<HTMLElement>(null);
   const [theme, setTheme] = useState<Theme>(() => getPreferredTheme());
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  /* Mobile menu: Escape closes, page does not scroll underneath,
+     and it closes itself when the viewport grows past the mobile breakpoint. */
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const mq = window.matchMedia("(min-width: 900px)");
+    const onMq = () => mq.matches && setMenuOpen(false);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onMq);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onMq);
+    };
+  }, [menuOpen]);
 
   useLayoutEffect(() => {
     applyTheme(theme);
@@ -55,6 +74,10 @@ function Header() {
   }, []);
 
   const isDark = theme === "dark";
+  const changeTheme = (next: Theme) => {
+    applyTheme(next);
+    setTheme(next);
+  };
   const logoSrc = isDark ? logoWhite : logoBlack;
 
   return (
@@ -106,13 +129,46 @@ function Header() {
           <button type="button" className="site-header__signup">
             Sign up
           </button>
-          <ThemeSwitcher
-            theme={theme}
-            onChange={(next) => {
-              applyTheme(next);
-              setTheme(next);
-            }}
-          />
+          <ThemeSwitcher theme={theme} onChange={changeTheme} />
+          <button
+            type="button"
+            className="site-header__menu-btn"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="site-mobile-menu"
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <span className="site-header__burger" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="site-mobile-menu"
+        className="site-header__drawer"
+        hidden={!menuOpen}
+      >
+        <nav className="site-header__drawer-nav" aria-label="Product">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              className={`site-header__drawer-link${item.active ? " is-active" : ""}`}
+              href={item.active ? "#ai-text-detector" : undefined}
+              aria-current={item.active ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <div className="site-header__drawer-foot">
+          <div className="site-header__drawer-theme">
+            <span>Theme</span>
+            <ThemeSwitcher theme={theme} onChange={changeTheme} />
+          </div>
+          <button type="button" className="site-header__drawer-login">
+            Log in
+          </button>
         </div>
       </div>
     </header>

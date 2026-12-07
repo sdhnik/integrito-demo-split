@@ -49,7 +49,7 @@ function paintStaticSpiral(
  * Step 4.2 — GPU idle rotation of the stage-level typography spiral.
  * Bake stays Canvas 2D; animation is OGL layer rotation only (no ripples).
  */
-function SpiralBackground() {
+function SpiralBackground({ variant = "stage" }: { variant?: "stage" | "finale" }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
 
@@ -104,6 +104,7 @@ function SpiralBackground() {
         settings: SPLIT_SPIRAL_SETTINGS,
         phrases: SPIRAL_PHRASES,
         ringCountSubtract: 0,
+        centered: variant === "finale",
       });
       return { result: baked, changed: true };
     };
@@ -225,7 +226,11 @@ function SpiralBackground() {
   }, []);
 
   return (
-    <div ref={wrapRef} className="spiral-background" aria-hidden="true">
+    <div
+      ref={wrapRef}
+      className={`spiral-background${variant === "finale" ? " spiral-background--finale" : ""}`}
+      aria-hidden="true"
+    >
       <canvas ref={canvasRef} className="spiral-background__canvas" />
     </div>
   );

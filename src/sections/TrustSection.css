@@ -152,6 +152,14 @@
 
 /* Tablet: keep number + title; body spans below for readable measure */
 @media (max-width: 1199px) {
+  .trust-section {
+    min-height: 0;
+  }
+
+  .trust-section__container {
+    padding-block: var(--section-pad-y);
+  }
+
   .trust-section__row {
     grid-template-columns: 4.5rem minmax(0, 1fr);
     column-gap: var(--space-4);
@@ -170,10 +178,6 @@
 
 /* Mobile: natural stack, preserve hierarchy */
 @media (max-width: 767px) {
-  .trust-section__container {
-    padding-block: var(--space-8);
-  }
-
   .trust-section__title {
     max-width: none;
   }
@@ -185,5 +189,37 @@
 
   .trust-section__row-body {
     grid-column: 1 / -1;
+  }
+}
+
+/* Phone: same secondary-heading scale as How It Works */
+@media (max-width: 599px) {
+  .trust-section__header {
+    padding-block-end: var(--space-6);
+  }
+
+  .trust-section__row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-2);
+    padding-block: var(--space-6);
+  }
+
+  .trust-section__row-title,
+  .trust-section__row-body {
+    grid-column: 1;
+  }
+
+  .trust-section__row-body {
+    margin-top: var(--space-1);
+  }
+
+  .trust-section__num {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .trust-section__row-title {
+    font-size: 22px;
+    line-height: 28px;
   }
 }

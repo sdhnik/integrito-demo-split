@@ -33,8 +33,8 @@ export function hashText(text: string): number {
 }
 
 function classificationForScore(score: number): string {
-  if (score >= 70) return "Potentially AI-generated";
-  if (score >= 40) return "Mixed signals";
+  // The product has exactly two verdicts.
+  if (score >= 50) return "Potentially AI-generated";
   return "Likely human-written";
 }
 
