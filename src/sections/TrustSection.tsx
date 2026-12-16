@@ -8,7 +8,7 @@ import "./TrustSection.css";
  * vs Reference 01 left-aligned full content-width rows
  * (number | title | body). Reference wins for 5.5.2.
  */
-const TRUST_POINTS = [
+const TRUST_POINTS: TrustPoint[] = [
   {
     n: "01",
     title: "Sentence-level analysis",
@@ -24,20 +24,39 @@ const TRUST_POINTS = [
     title: "Multi-model AI detection",
     body: "Even the most trusted AI detector will fail if designed only as a GPT checker. Based on Natural Language Processing (NLP) and trained to recognize patterns from the most recent and popular providers, our tool reliably detects content by ChatGPT, Gemini, Claude, and Grok. The tests across seven different models show that our AI detector catches machine-generated text with 98.31%-99.87% accuracy, making it a precise ChatGPT checker and the best AI detector for the most used models.",
   },
-] as const;
+];
 
-function TrustSection() {
+export type TrustPoint = { n: string; title: string; body: string };
+type Props = {
+  title?: string;
+  points?: readonly TrustPoint[];
+  /** Optional headline numbers under the title */
+  stats?: readonly (readonly [string, string])[];
+};
+
+function TrustSection({ title = "Why you can trust our AI content detector", points = TRUST_POINTS, stats }: Props) {
   return (
     <section className="trust-section" aria-labelledby="trust-heading">
       <div className="trust-section__container">
         <header className="trust-section__header">
           <h2 id="trust-heading" className="trust-section__title">
-            Why you can trust our AI content detector
+            {title}
           </h2>
         </header>
 
+        {stats ? (
+          <dl className="trust-section__stats">
+            {stats.map(([value, label]) => (
+              <div key={label}>
+                <dd>{value}</dd>
+                <dt>{label}</dt>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+
         <ul className="trust-section__list">
-          {TRUST_POINTS.map((point) => (
+          {points.map((point) => (
             <li key={point.n} className="trust-section__row">
               <span
                 className="trust-section__num editorial-numeral"

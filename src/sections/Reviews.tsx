@@ -16,7 +16,7 @@ const REVIEWS = [
 const initials = (role: string) =>
   role.split(/[\s,]+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
-function Reviews() {
+function Reviews({ reviews = REVIEWS }: { reviews?: { name: string; role: string; quote: string }[] }) {
   const track = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
   const [progress, setProgress] = useState(0);
@@ -68,7 +68,7 @@ function Reviews() {
               if (e.key === "ArrowLeft") step(-1);
             }}
           >
-            {REVIEWS.map((r, i) => (
+            {reviews.map((r, i) => (
               <li key={i} className="reviews__card card">
                 <p className="reviews__stars" aria-label="5 out of 5">★★★★★</p>
                 <blockquote className="reviews__quote">“{r.quote}”</blockquote>

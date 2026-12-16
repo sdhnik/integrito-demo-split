@@ -22,17 +22,26 @@ const ITEMS = [
   ["We protect our customers' data.", "We follow European data protection and safeguard our clients' information."],
 ] as const;
 
-function Safety() {
+function Safety({
+  title = "Your content, our safety guarantees",
+  lede,
+  items = ITEMS,
+}: {
+  title?: string;
+  lede?: string;
+  items?: readonly (readonly [string, string])[];
+}) {
   return (
     <section className="section safety" aria-labelledby="safety-title">
       <div className="section__container">
         <header className="section__header">
           <h2 id="safety-title" className="section__title">
-            Your content, our safety guarantees
+            {title}
           </h2>
+          {lede ? <p className="section__lede">{lede}</p> : null}
         </header>
         <ul className="safety__grid">
-          {ITEMS.map(([title, body], i) => (
+          {items.map(([title, body], i) => (
             <li key={title} className="safety__item">
               <span className="safety__badge" aria-hidden="true">
                 <svg className="safety__icon" viewBox="0 0 24 24">{ICONS[i]}</svg>

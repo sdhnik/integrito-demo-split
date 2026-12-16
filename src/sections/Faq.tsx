@@ -13,15 +13,21 @@ const QA: [string, string][] = [
   ["Can your checker see “undetectable AI content” and stealth AI tools?", "Hybrid and humanized content is the biggest challenge for AI checkers. While modern tools can still catch AI traces in mixed and modified content, the detection accuracy drops compared to purely AI or human input."],
 ];
 
-function Faq() {
+function Faq({
+  title = "All about AI detectors: questions that actually matter",
+  qa = QA,
+}: {
+  title?: string;
+  qa?: [string, string][];
+}) {
   return (
     <section className="section faq" aria-labelledby="faq-title">
       <div className="section__container faq__grid">
         <h2 id="faq-title" className="section__title faq__title">
-          All about AI detectors: questions that actually matter
+          {title}
         </h2>
         <div className="faq__list">
-          {QA.map(([q, a], i) => (
+          {qa.map(([q, a], i) => (
             <details
               key={q}
               name="faq"

@@ -1,8 +1,18 @@
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import "./Mission.css";
 
 /** "Our AI detector, your mission" — 4 audiences as tabs (Pangram industries pattern). */
-const AUDIENCES = [
+export type Audience = {
+  id: string;
+  tab: string;
+  body: string;
+  doc: string;
+  lines: readonly number[];
+  /** Replaces the schematic document when given (image page) */
+  visual?: ReactNode;
+};
+
+const AUDIENCES: Audience[] = [
   {
     id: "creators",
     tab: "Content creators & marketers",
@@ -31,18 +41,24 @@ const AUDIENCES = [
     doc: "Cover letter",
     lines: [0, 1, 1, 0, 0, 0, 0],
   },
-] as const;
+];
 
-function Mission() {
+function Mission({
+  title = "Our AI detector, your mission",
+  audiences = AUDIENCES,
+}: {
+  title?: string;
+  audiences?: Audience[];
+}) {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const a = AUDIENCES[active];
+  const a = audiences[active];
 
   const onKey = (e: KeyboardEvent) => {
     const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!d) return;
     e.preventDefault();
-    const next = (active + d + AUDIENCES.length) % AUDIENCES.length;
+    const next = (active + d + audiences.length) % audiences.length;
     setActive(next);
     tabs.current[next]?.focus();
     tabs.current[next]?.scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -53,12 +69,12 @@ function Mission() {
       <div className="section__container">
         <header className="section__header">
           <h2 id="mission-title" className="section__title">
-            Our AI detector, your mission
+            {title}
           </h2>
         </header>
 
         <div className="mission__tabs" role="tablist" aria-label="Audiences" onKeyDown={onKey}>
-          {AUDIENCES.map((x, i) => (
+          {audiences.map((x, i) => (
             <button
               key={x.id}
               ref={(el) => (tabs.current[i] = el)}
@@ -88,6 +104,7 @@ function Mission() {
             <p className="mission__body editorial-lede">{a.body}</p>
           </div>
 
+          {a.visual ?? (
           <div className="mission__doc card" aria-hidden="true">
             <div className="mission__doc-head">
               <span>{a.doc}</span>
@@ -103,6 +120,7 @@ function Mission() {
               />
             ))}
           </div>
+          )}
         </div>
       </div>
     </section>

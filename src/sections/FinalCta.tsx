@@ -1,27 +1,47 @@
 import logoWhite from "../assets/integrito-logo-white.svg";
+import { goToDetector } from "../components/InlineCta";
 import SpiralBackground from "../components/SpiralBackground";
+import { PAGE_HASH } from "../page";
 import "./FinalCta.css";
 
-/** Closing CTA from the doc (with the first-screen spiral) + site footer (structure after Pangram; links are placeholders). */
+/** Closing CTA from the doc (with the first-screen spiral) + site footer (structure after Pangram; product links are live, the rest are placeholders). */
 const FOOTER = [
   ["Products", ["AI Text Detector", "AI Image Detector", "Plagiarism Checker"]],
   ["Integrations", ["Browser extension", "Google Docs add-on", "LMS integrations", "API"]],
   ["Company", ["About", "Pricing", "Contact", "Blog"]],
 ] as const;
 
-function FinalCta() {
+const PRODUCT_HREF: Record<string, string> = {
+  "AI Text Detector": PAGE_HASH.text,
+  "AI Image Detector": PAGE_HASH.image,
+};
+
+function FinalCta({
+  title = "Always authentic. Always efficient.",
+  lede = "Try Integrito now and never question your content's origin!",
+  cta = "Free trial",
+  toDetector = false,
+}: {
+  title?: string;
+  lede?: string;
+  cta?: string;
+  /** Button scrolls back to the check window instead of the (placeholder) trial */
+  toDetector?: boolean;
+}) {
   return (
     <>
       <section className="final-cta" aria-labelledby="final-cta-title">
         <SpiralBackground variant="finale" />
         <div className="final-cta__inner">
           <h2 id="final-cta-title" className="final-cta__title">
-            Always authentic. Always efficient.
+            {title}
           </h2>
           <p className="final-cta__lede">
-            Try Integrito now and never question your content's origin!
+            {lede}
           </p>
-          <button type="button" className="final-cta__btn">Free trial</button>
+          <button type="button" className="final-cta__btn" onClick={toDetector ? goToDetector : undefined}>
+            {cta}
+          </button>
         </div>
       </section>
 
@@ -36,7 +56,7 @@ function FinalCta() {
               <p className="site-footer__head">{title}</p>
               <ul>
                 {links.map((l) => (
-                  <li key={l}><a href="#top">{l}</a></li>
+                  <li key={l}><a href={PRODUCT_HREF[l] ?? "#top"}>{l}</a></li>
                 ))}
               </ul>
             </nav>

@@ -41,7 +41,7 @@ const PLANS: Plan[] = [
   },
 ];
 
-function Pricing() {
+function Pricing({ plans = PLANS }: { plans?: Plan[] }) {
   const [yearly, setYearly] = useState(true);
 
   return (
@@ -63,7 +63,7 @@ function Pricing() {
         </header>
 
         <ul className="pricing__grid">
-          {PLANS.map((p) => {
+          {plans.map((p) => {
             const price = yearly ? p.yearly : p.monthly;
             return (
               <li key={p.name} className={`pricing__card card${p.featured ? " is-featured" : ""}`}>

@@ -1,0 +1,111 @@
+.heatmap-image {
+  --heat-core: #ff3d81;
+  --heat-mid: #8b46ff;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  isolation: isolate;
+}
+
+.heatmap-image--contain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heatmap-image__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.heatmap-image--contain .heatmap-image__frame {
+  border-radius: 4px;
+}
+
+.heatmap-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.heatmap-image--contain img {
+  object-fit: contain;
+}
+
+.heatmap-image__heat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: hard-light;
+  pointer-events: none;
+  transition: opacity 0.2s ease-out;
+}
+
+/* Analyzing: a light band sweeps over a faint pixel grid */
+.heatmap-image.is-scanning .heatmap-image__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.heatmap-image__scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 28%;
+  background: linear-gradient(to bottom, transparent, rgb(76 93 255 / 0.28) 85%, rgb(255 255 255 / 0.9) 100%);
+  border-bottom: 2px solid #fff;
+  animation: heatmap-scan 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes heatmap-scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(360%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heatmap-image__scan { animation: none; transform: translateY(150%); }
+}
+
+/* Legend swatch shared by every image report */
+.heat-swatch {
+  display: inline-block;
+  width: 28px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(to right, rgb(139 70 255 / 0.25), #8b46ff 45%, #ff3d81);
+  flex-shrink: 0;
+}
+
+/* Small image visuals inside feature / audience cards */
+.image-vis__img {
+  aspect-ratio: 3 / 2;
+  width: 100%;
+}
+
+.image-vis {
+  gap: var(--space-3);
+}
+
+.image-vis__legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-text-muted);
+}

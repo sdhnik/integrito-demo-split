@@ -7,20 +7,22 @@ import {
   getPreferredTheme,
   type Theme,
 } from "../theme";
+import { PAGE_HASH, usePage, type PageKind } from "../page";
 import ThemeSwitcher from "./ThemeSwitcher";
 import "./Header.css";
 
-const NAV_ITEMS = [
-  { id: "ai-text", label: "AI Text Detector", active: true },
-  { id: "ai-image", label: "AI Image Detector", active: false },
-  { id: "plagiarism", label: "Plagiarism Checker", active: false },
-] as const;
+const NAV_ITEMS: { id: string; label: string; page?: PageKind }[] = [
+  { id: "ai-text", label: "AI Text Detector", page: "text" },
+  { id: "ai-image", label: "AI Image Detector", page: "image" },
+  { id: "plagiarism", label: "Plagiarism Checker" },
+];
 
 /**
  * Header — theme switcher transferred from integrito.app (Step 2.5).
  * App-wide theme via document.documentElement.dataset.theme.
  */
 function Header() {
+  const page = usePage();
   const headerRef = useRef<HTMLElement>(null);
   const [theme, setTheme] = useState<Theme>(() => getPreferredTheme());
   const [menuOpen, setMenuOpen] = useState(false);
@@ -86,7 +88,7 @@ function Header() {
         <div className="site-header__left">
           <a
             className="site-header__brand"
-            href={import.meta.env.BASE_URL}
+            href={PAGE_HASH.text}
             aria-label="Integrito home"
           >
             <img
@@ -100,12 +102,12 @@ function Header() {
 
           <nav className="site-header__nav" aria-label="Product">
             {NAV_ITEMS.map((item) =>
-              item.active ? (
+              item.page ? (
                 <a
                   key={item.id}
-                  className="site-header__link site-header__link--active"
-                  href="#ai-text-detector"
-                  aria-current="page"
+                  className={`site-header__link site-header__link--${item.page === page ? "active" : "inactive"}`}
+                  href={PAGE_HASH[item.page]}
+                  aria-current={item.page === page ? "page" : undefined}
                 >
                   {item.label}
                 </a>
@@ -152,9 +154,9 @@ function Header() {
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
-              className={`site-header__drawer-link${item.active ? " is-active" : ""}`}
-              href={item.active ? "#ai-text-detector" : undefined}
-              aria-current={item.active ? "page" : undefined}
+              className={`site-header__drawer-link${item.page === page ? " is-active" : ""}`}
+              href={item.page ? PAGE_HASH[item.page] : undefined}
+              aria-current={item.page === page ? "page" : undefined}
               onClick={() => setMenuOpen(false)}
             >
               {item.label}

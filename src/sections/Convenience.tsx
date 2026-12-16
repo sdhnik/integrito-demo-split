@@ -115,7 +115,9 @@ function VisualLanguages() {
   );
 }
 
-const FEATURES: { title: string; body: string; visual: ReactNode }[] = [
+export type ConvenienceFeature = { title: string; body: string; visual: ReactNode };
+
+const FEATURES: ConvenienceFeature[] = [
   {
     title: "Real-time AI scanning",
     body: "Highlighted sentences with potential AI traces, a probability score you interpret according to your task, all in one report you can download and share as a PDF.",
@@ -143,7 +145,13 @@ const FEATURES: { title: string; body: string; visual: ReactNode }[] = [
   },
 ];
 
-function Convenience() {
+function Convenience({
+  title = "AI detection, but make it convenient",
+  features = FEATURES,
+}: {
+  title?: string;
+  features?: ConvenienceFeature[];
+}) {
   const [active, setActive] = useState(0);
 
   return (
@@ -151,13 +159,13 @@ function Convenience() {
       <div className="section__container">
         <header className="section__header">
           <h2 id="convenience-title" className="section__title">
-            AI detection, but make it convenient
+            {title}
           </h2>
         </header>
 
         <div className="convenience__grid">
           <ol className="convenience__list">
-            {FEATURES.map((f, i) => {
+            {features.map((f, i) => {
               const open = i === active;
               return (
                 <li key={f.title} className={`convenience__item${open ? " is-open" : ""}`}>
@@ -184,7 +192,7 @@ function Convenience() {
 
           <div className="convenience__stage" aria-hidden="true">
             <div key={active} className="convenience__stage-inner">
-              {FEATURES[active].visual}
+              {features[active].visual}
             </div>
           </div>
         </div>
