@@ -1,6 +1,6 @@
-import artwork from "../assets/samples/artwork.svg";
-import phone from "../assets/samples/phone.svg";
-import rental from "../assets/samples/rental.svg";
+import artwork from "../assets/samples/artwork.jpg";
+import phone from "../assets/samples/phone.jpg";
+import rental from "../assets/samples/rental.jpg";
 
 /**
  * Image detector placeholders. SAMPLE data only — not real detections.
@@ -25,15 +25,15 @@ export const IMAGE_SAMPLES: ImageSample[] = [
     tab: "Holiday rental",
     file: "sea-view-terrace.jpg",
     src: rental,
-    alt: "Sample listing photo: a terrace with a pool and a sea view at sunset",
+    alt: "Sample listing photo: a villa terrace with an infinity pool and a sea view at sunset",
     score: 93.4,
     meta: "2400 × 1600 · JPG · 3.8 MB",
     blobs: [
-      { x: 63, y: 37, r: 20, k: 1 },
-      { x: 88, y: 26, r: 16, k: 0.9 },
-      { x: 50, y: 84, r: 26, k: 0.85 },
-      { x: 20, y: 66, r: 12, k: 0.6 },
-      { x: 30, y: 45, r: 14, k: 0.5 },
+      { x: 23, y: 40, r: 16, k: 1 },
+      { x: 90, y: 18, r: 14, k: 0.85 },
+      { x: 30, y: 80, r: 22, k: 0.9 },
+      { x: 76, y: 70, r: 12, k: 0.7 },
+      { x: 84, y: 44, r: 9, k: 0.55 },
     ],
   },
   {
@@ -41,12 +41,12 @@ export const IMAGE_SAMPLES: ImageSample[] = [
     tab: "Marketplace item",
     file: "used-phone-listing.png",
     src: phone,
-    alt: "Sample marketplace photo: a smartphone lying on a wooden table",
+    alt: "Sample marketplace photo: a used smartphone with a cable and a box on a wooden table",
     score: 61.8,
     meta: "1800 × 1200 · PNG · 2.1 MB",
     blobs: [
-      { x: 50, y: 50, r: 15, k: 1 },
-      { x: 47, y: 32, r: 9, k: 0.7 },
+      { x: 54, y: 62, r: 15, k: 1 },
+      { x: 62, y: 44, r: 8, k: 0.6 },
     ],
   },
   {
@@ -57,7 +57,7 @@ export const IMAGE_SAMPLES: ImageSample[] = [
     alt: "Sample artwork: a hand-painted landscape with hills and a tree",
     score: 6.2,
     meta: "3000 × 2000 · WebP · 4.6 MB",
-    blobs: [{ x: 72, y: 40, r: 7, k: 0.35 }],
+    blobs: [{ x: 66, y: 38, r: 7, k: 0.35 }],
   },
 ];
 
