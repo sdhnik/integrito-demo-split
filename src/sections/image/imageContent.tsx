@@ -141,7 +141,7 @@ const aud = (id: string, tab: string, body: string, label: string, src: string, 
 });
 
 export const IMAGE_AUDIENCES: Audience[] = [
-  aud("journalists", "Journalists", "Stop fake news from spreading, know what content you can trust, and guard professional reputation.", "News illustration", postImg, [{ x: 30, y: 40, r: 18, k: 1 }, { x: 78, y: 68, r: 12, k: 0.6 }]),
+  aud("journalists", "Journalists", "Stop fake news from spreading, know what content you can trust, and guard professional reputation.", "News illustration", postImg, [{ x: 20, y: 38, r: 18, k: 1 }, { x: 62, y: 62, r: 12, k: 0.6 }]),
   aud("finance", "Finance & legal teams", "Prevent financial losses and fraud attempts by verifying screenshots and documents.", "Invoice photo", invoiceImg, [{ x: 51, y: 70, r: 14, k: 1 }]),
   aud("educators", "Educators", "Help your students develop critical thinking, teach them AI literacy, and demonstrate ethical AI use.", "Art class assignment", artwork.src, artwork.blobs, false),
   aud("moderators", "Platform moderators", "Check users and visual content for authenticity to maintain platform integrity and prevent scamming and spreading misinformation.", "Profile picture", profileImg, [{ x: 53, y: 33, r: 15, k: 1 }, { x: 52, y: 88, r: 18, k: 0.5 }]),
