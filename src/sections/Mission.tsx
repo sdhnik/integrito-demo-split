@@ -73,7 +73,7 @@ function Mission({
           </h2>
         </header>
 
-        <div className="mission__tabs" role="tablist" aria-label="Audiences" onKeyDown={onKey}>
+        <div className={`mission__tabs${audiences.length > 5 ? " mission__tabs--grid" : ""}`} role="tablist" aria-label="Audiences" onKeyDown={onKey}>
           {audiences.map((x, i) => (
             <button
               key={x.id}

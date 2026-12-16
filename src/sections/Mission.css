@@ -143,3 +143,17 @@
     margin-top: var(--space-3);
   }
 }
+
+/* Many audiences (image page): on desktop all tabs visible as an even 4-column grid, no sideways scroll */
+@media (min-width: 1024px) {
+  .mission__tabs--grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .mission__tabs--grid .mission__tab {
+    padding-inline: var(--space-4);
+  }
+}
