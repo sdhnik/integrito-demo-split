@@ -1,7 +1,7 @@
-import idImg from "../../assets/samples/id.svg";
-import invoiceImg from "../../assets/samples/invoice.svg";
-import postImg from "../../assets/samples/post.svg";
-import profileImg from "../../assets/samples/profile.svg";
+import idImg from "../../assets/samples/id.jpg";
+import invoiceImg from "../../assets/samples/invoice.jpg";
+import postImg from "../../assets/samples/post.jpg";
+import profileImg from "../../assets/samples/profile.jpg";
 import HeatmapImage from "../../components/HeatmapImage";
 import { IMAGE_SAMPLES, type HeatBlob } from "../../image/imageSamples";
 import type { ConvenienceFeature } from "../Convenience";
@@ -141,14 +141,14 @@ const aud = (id: string, tab: string, body: string, label: string, src: string, 
 });
 
 export const IMAGE_AUDIENCES: Audience[] = [
-  aud("journalists", "Journalists", "Stop fake news from spreading, know what content you can trust, and guard professional reputation.", "News illustration", postImg, [{ x: 50, y: 45, r: 18, k: 1 }, { x: 30, y: 70, r: 12, k: 0.6 }]),
-  aud("finance", "Finance & legal teams", "Prevent financial losses and fraud attempts by verifying screenshots and documents.", "Invoice photo", invoiceImg, [{ x: 50, y: 70, r: 14, k: 1 }]),
+  aud("journalists", "Journalists", "Stop fake news from spreading, know what content you can trust, and guard professional reputation.", "News illustration", postImg, [{ x: 30, y: 40, r: 18, k: 1 }, { x: 78, y: 68, r: 12, k: 0.6 }]),
+  aud("finance", "Finance & legal teams", "Prevent financial losses and fraud attempts by verifying screenshots and documents.", "Invoice photo", invoiceImg, [{ x: 51, y: 70, r: 14, k: 1 }]),
   aud("educators", "Educators", "Help your students develop critical thinking, teach them AI literacy, and demonstrate ethical AI use.", "Art class assignment", artwork.src, artwork.blobs, false),
-  aud("moderators", "Platform moderators", "Check users and visual content for authenticity to maintain platform integrity and prevent scamming and spreading misinformation.", "Profile picture", profileImg, [{ x: 50, y: 42, r: 16, k: 1 }, { x: 50, y: 85, r: 18, k: 0.6 }]),
+  aud("moderators", "Platform moderators", "Check users and visual content for authenticity to maintain platform integrity and prevent scamming and spreading misinformation.", "Profile picture", profileImg, [{ x: 53, y: 33, r: 15, k: 1 }, { x: 52, y: 88, r: 18, k: 0.5 }]),
   aud("ecommerce", "E-commerce", "Verify pictures to ensure the marketplace remains trustworthy, honest, and transparent.", "Product photo", phone.src, phone.blobs),
-  aud("kyc", "KYC verification", "Scan IDs, verification documents, and selfies to reduce identification fraud risks and protect your customers.", "ID scan", idImg, [{ x: 28, y: 55, r: 13, k: 1 }]),
+  aud("kyc", "KYC verification", "Scan IDs, verification documents, and selfies to reduce identification fraud risks and protect your customers.", "ID scan", idImg, [{ x: 29, y: 52, r: 12, k: 1 }, { x: 82, y: 69, r: 6, k: 0.6 }]),
   aud("creative", "Creative domain", "Promote responsible AI implementation and protect authorship and honesty in art and design fields.", "Stock image", rental.src, rental.blobs),
-  aud("everyone", "Anyone online", "Know if what you see is real or AI-manipulated before deciding whether to trust it.", "Social media post", postImg, [{ x: 50, y: 45, r: 16, k: 0.9 }]),
+  aud("everyone", "Anyone online", "Know if what you see is real or AI-manipulated before deciding whether to trust it.", "Social media post", postImg, [{ x: 22, y: 40, r: 16, k: 0.9 }]),
 ];
 
 /* ——— Safety ——— */
