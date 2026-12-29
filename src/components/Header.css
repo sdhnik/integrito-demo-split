@@ -109,15 +109,16 @@
 }
 
 .site-header__signup {
-  padding: 0.45rem 1rem;
+  min-height: var(--btn-height);
+  padding: 0 var(--space-4);
   font-family: var(--font-sans);
-  font-size: var(--text-body);
+  font-size: var(--btn-text);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-ui);
   color: var(--color-accent-contrast);
   background-color: var(--color-brand);
   border: none;
-  border-radius: 999px;
+  border-radius: var(--btn-radius);
   white-space: nowrap;
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-standard);
@@ -157,12 +158,6 @@
     gap: var(--space-2);
   }
 
-  .site-header__signup {
-    min-height: 36px;
-    padding: 0 0.9rem;
-    font-size: 0.9375rem;
-  }
-
   .site-header__menu-btn {
     display: grid;
     place-items: center;
@@ -173,7 +168,7 @@
     color: var(--color-text);
     background: none;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--btn-radius);
     cursor: pointer;
   }
 
@@ -268,12 +263,12 @@
   }
 
   .site-header__drawer-login {
-    min-height: 48px;
-    font: var(--weight-semibold) var(--text-body) / var(--leading-ui) var(--font-sans);
+    min-height: var(--btn-height);
+    font: var(--weight-semibold) var(--btn-text) / var(--leading-ui) var(--font-sans);
     color: var(--color-text);
     background: none;
     border: 1px solid var(--color-border);
-    border-radius: 999px;
+    border-radius: var(--btn-radius);
     cursor: pointer;
   }
 }

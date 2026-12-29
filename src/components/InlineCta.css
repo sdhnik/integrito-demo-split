@@ -36,15 +36,15 @@
   justify-content: center;
   gap: var(--space-2);
   flex: none;
-  height: 48px;
+  height: var(--btn-height);
   padding: 0 var(--space-6);
   font: inherit;
-  font-size: 16px;
+  font-size: var(--btn-text);
   font-weight: var(--weight-semibold);
   color: var(--color-accent-contrast);
   background: var(--color-accent);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--btn-radius);
   cursor: pointer;
   transition: background-color 0.2s ease;
 }

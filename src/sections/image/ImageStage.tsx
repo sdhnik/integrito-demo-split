@@ -83,7 +83,7 @@ function ImageStage() {
                   number="01"
                   heading="Upload your image"
                   headingId="how-it-works-step-1"
-                  description="Drag and drop your file or choose it from your computer. Popular formats like JPG, PNG, WebP and HEIC are supported, up to 25 MB per image."
+                  description="Drag and drop your file or choose it from your computer. JPG, PNG and WebP are supported, up to 10 MB per image."
                 />
               </div>
             </section>

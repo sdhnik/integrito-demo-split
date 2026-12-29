@@ -13,9 +13,11 @@
   --button-transition: 160ms ease;
 
   display: flex;
+  box-sizing: border-box;
+  height: var(--btn-height);
   padding: 4px;
   border: 1px solid var(--line);
-  border-radius: 30px;
+  border-radius: var(--btn-radius);
   gap: 3px;
 }
 
@@ -27,11 +29,11 @@
 }
 
 .theme-switcher button {
-  width: 31px;
-  height: 29px;
+  width: 36px;
+  height: 34px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  border-radius: 7px;
   background: transparent;
   color: var(--muted);
   transition:

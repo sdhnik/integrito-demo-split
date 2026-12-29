@@ -38,13 +38,13 @@
 }
 
 .final-cta__btn {
-  min-height: 52px;
+  min-height: var(--btn-height);
   padding: 0 var(--space-8);
-  font: var(--weight-semibold) 17px/20px var(--font-sans);
+  font: var(--weight-semibold) var(--btn-text) / 20px var(--font-sans);
   color: var(--color-accent-contrast);
   background: var(--color-brand);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--btn-radius);
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
@@ -155,7 +155,6 @@
 
   .final-cta__btn {
     width: 100%;
-    min-height: 48px;
   }
 
   .site-footer__inner {

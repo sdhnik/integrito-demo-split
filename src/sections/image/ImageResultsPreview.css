@@ -13,13 +13,13 @@
 }
 
 .image-rp__toggle {
-  min-height: 40px;
+  min-height: var(--btn-height);
   padding: 0 var(--space-4);
-  font: var(--weight-semibold) 14px/20px var(--font-sans);
+  font: var(--weight-semibold) var(--btn-text) / 20px var(--font-sans);
   color: var(--color-text);
   background: transparent;
   border: var(--border-width) solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--btn-radius);
   cursor: pointer;
 }
 
@@ -27,14 +27,30 @@
   border-color: var(--color-text-muted);
 }
 
+/* Desktop side panel: wide enough for both report buttons in one row */
+@media (min-width: 1024px) {
+  .results-preview__body:has(.image-rp__actions) {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+  }
+
+  .image-rp__actions {
+    flex-wrap: nowrap;
+  }
+
+  .image-rp__actions > button {
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 599px) {
   .image-rp__pane {
     padding: var(--space-4);
   }
 
-  .image-rp__toggle {
-    flex: 1 1 9rem;
-    min-height: 48px;
-    font-size: var(--text-body);
+  /* Tight side padding keeps both buttons in one row on narrow phones */
+  .image-rp__actions > button {
+    flex: 1 1 auto;
+    padding-inline: var(--space-2);
   }
 }

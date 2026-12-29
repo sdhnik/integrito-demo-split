@@ -37,13 +37,13 @@
 }
 
 .activity__cta {
-  min-height: 48px;
+  min-height: var(--btn-height);
   padding: 0 var(--space-6);
-  font: var(--weight-semibold) var(--text-body) / 20px var(--font-sans);
+  font: var(--weight-semibold) var(--btn-text) / 20px var(--font-sans);
   color: var(--color-brand);
   background: var(--color-accent-contrast);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--btn-radius);
   cursor: pointer;
 }
 

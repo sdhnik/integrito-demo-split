@@ -152,7 +152,7 @@ function ImageResultsPreview() {
         </div>
         <InlineCta
           title="See the report for your own image"
-          text="Upload a JPG, PNG, WebP or HEIC up to 25 MB and get the score and heatmap in seconds."
+          text="Upload a JPG, PNG or WebP up to 10 MB and get the score and heatmap in seconds."
         />
       </div>
     </section>

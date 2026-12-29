@@ -156,7 +156,7 @@
   font-weight: var(--weight-semibold);
   color: var(--color-accent-contrast);
   background: var(--color-brand);
-  border-radius: 999px;
+  border-radius: 8px;
 }
 
 .conv-vis__btn--ghost {

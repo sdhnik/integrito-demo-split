@@ -13,7 +13,6 @@
   --composer-accent-hover: #304be4;
   --composer-error: #c43c3c;
   --composer-radius: 9px;
-  --composer-button-radius: 10px;
   --composer-transition: 160ms ease;
   /* Soft purple reserved for AI text highlighting (Original / not brand blue). */
   --ai-highlight: #e8dff8;
@@ -882,14 +881,14 @@
   gap: 8px;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: var(--btn-height);
   padding: 0 18px;
   font-family: var(--font-sans);
-  font-size: var(--text-body);
+  font-size: var(--btn-text);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-ui);
   border: none;
-  border-radius: var(--composer-button-radius);
+  border-radius: var(--btn-radius);
   cursor: pointer;
   transition: background-color var(--composer-transition);
   white-space: nowrap;
@@ -1053,7 +1052,6 @@
 
   .detector-composer__detect {
     width: 100%;
-    min-height: 48px;
     padding: 0 18px;
   }
 

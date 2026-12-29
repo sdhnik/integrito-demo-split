@@ -41,6 +41,11 @@
   --radius-lg: 12px;
   --border-width: 1px;
 
+  /* Buttons — one shape everywhere (same as the cabinet design) */
+  --btn-height: 44px;
+  --btn-radius: 10px;
+  --btn-text: 15px;
+
   /* Motion (tokens only — no animations yet) */
   --duration-fast: 150ms;
   --duration-normal: 250ms;

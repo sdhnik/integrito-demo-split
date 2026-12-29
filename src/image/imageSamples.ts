@@ -69,16 +69,11 @@ export const ACCEPTED_TYPES = [
   "image/jpeg",
   "image/png",
   "image/webp",
-  "image/heic",
-  "image/heif",
-  "image/avif",
-  "image/gif",
-  "image/bmp",
-  "image/tiff",
 ];
-export const ACCEPT_ATTR = ".jpg,.jpeg,.png,.webp,.heic,.heif,.avif,.gif,.bmp,.tif,.tiff," + ACCEPTED_TYPES.join(",");
-export const FORMATS_LABEL = "JPG, PNG, WebP, HEIC, AVIF";
-export const MAX_BYTES = 25 * 1024 * 1024;
+export const ACCEPT_ATTR = ".jpg,.jpeg,.png,.webp," + ACCEPTED_TYPES.join(",");
+export const FORMATS_LABEL = "JPG, PNG, WebP";
+export const MAX_MB = 10;
+export const MAX_BYTES = MAX_MB * 1024 * 1024;
 
 export const formatBytes = (n: number) =>
   n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;

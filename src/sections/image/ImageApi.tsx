@@ -16,7 +16,7 @@ function ImageApi() {
           </p>
           <ul className="image-api__points">
             <li>One request per image, score and heatmap in the response</li>
-            <li>Same formats and 25 MB limit as on the website</li>
+            <li>Same formats and 10 MB limit as on the website</li>
             <li>Clear guidelines and support from our team</li>
           </ul>
           <button type="button" className="image-api__btn">

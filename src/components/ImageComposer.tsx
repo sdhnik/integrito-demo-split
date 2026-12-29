@@ -5,6 +5,7 @@ import {
   FORMATS_LABEL,
   IMAGE_SAMPLES,
   MAX_BYTES,
+  MAX_MB,
   classifyImage,
   formatBytes,
   mockImageResult,
@@ -72,7 +73,7 @@ const DEMO_PICK: Picked = {
 
 /**
  * Image check window — same card, label, toolbar and result header as the text composer.
- * Upload: drag & drop, file picker or paste (Ctrl/⌘+V). One image, popular formats, up to 25 MB.
+ * Upload: drag & drop, file picker or paste (Ctrl/⌘+V). One image, JPG / PNG / WebP, up to 10 MB.
  * Prototype only: the result is a deterministic mock, never a live detection.
  * On desktop, while the user has no image, How It Works steps 1–3 play a sample check.
  */
@@ -112,14 +113,14 @@ function ImageComposer({ demoStep = null }: { demoStep?: DemoStep }) {
 
   const accept = (file: File) => {
     window.clearTimeout(timer.current);
-    const okType = ACCEPTED_TYPES.includes(file.type) || /\.(jpe?g|png|webp|heic|heif|avif|gif|bmp|tiff?)$/i.test(file.name);
+    const okType = ACCEPTED_TYPES.includes(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name);
     if (!okType) {
-      setError(`This file type isn't supported. Upload ${FORMATS_LABEL} and other common image formats.`);
+      setError(`This file type isn't supported. Upload a JPG, PNG or WebP image.`);
       setPhase("error");
       return;
     }
     if (file.size > MAX_BYTES) {
-      setError(`This image is ${formatBytes(file.size)}. The limit is 25 MB per image.`);
+      setError(`This image is ${formatBytes(file.size)}. The limit is ${MAX_MB} MB per image.`);
       setPhase("error");
       return;
     }
@@ -306,7 +307,7 @@ function ImageComposer({ demoStep = null }: { demoStep?: DemoStep }) {
                 or <u>choose a file</u>
                 <span className="image-composer__paste-hint"> · paste with Ctrl+V</span>
               </span>
-              <span className="image-composer__drop-meta">{FORMATS_LABEL} · up to 25 MB</span>
+              <span className="image-composer__drop-meta">{FORMATS_LABEL} · up to {MAX_MB} MB</span>
             </button>
           )}
           {view === "processing" ? (
@@ -371,7 +372,7 @@ function ImageComposer({ demoStep = null }: { demoStep?: DemoStep }) {
                   <span className="image-composer__file-name">{shown.name}</span> · {shown.size}
                 </>
               ) : (
-                "1 image · max 25 MB"
+                `1 image · max ${MAX_MB} MB`
               )}
             </span>
             )}
