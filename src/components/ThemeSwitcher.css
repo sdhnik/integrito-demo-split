@@ -14,11 +14,9 @@
   display: flex;
   box-sizing: border-box;
   height: var(--btn-height);
-  /* Filled track + 40px options: reads as tall as the Sign up button beside it */
-  padding: 2px;
+  /* No inset: the solid active option is exactly as tall as the Sign up button beside it */
   background: var(--color-surface);
   border-radius: var(--btn-radius);
-  gap: 2px;
 }
 
 [data-theme="dark"] .theme-switcher {
@@ -28,11 +26,11 @@
 }
 
 .theme-switcher button {
-  width: 40px;
-  height: 40px;
+  width: var(--btn-height);
+  height: var(--btn-height);
   display: grid;
   place-items: center;
-  border-radius: 8px;
+  border-radius: var(--btn-radius);
   background: transparent;
   color: var(--muted);
   transition:
