@@ -24,6 +24,7 @@ import type { DetectionResultData } from "../detection/detectionResult";
 import {
   countWords,
   estimatePages,
+  formatNumber,
   formatPageEstimate,
   isOverDetectionWordLimit,
   MAX_DETECTION_WORDS,
@@ -151,7 +152,7 @@ function DetectorComposer() {
   const overWordLimit = isOverDetectionWordLimit(
     countWords(state.userDraft),
   );
-  const detectionLimitLabel = MAX_DETECTION_WORDS.toLocaleString();
+  const detectionLimitLabel = formatNumber(MAX_DETECTION_WORDS);
   const overLimitMessage = `This text exceeds the ${detectionLimitLabel}-word limit. Shorten it to continue.`;
 
   const takeControl = () => {
@@ -779,10 +780,10 @@ function DetectorComposer() {
                     }${
                       overWordLimit && !isUserCheckSurface ? " is-over-limit" : ""
                     }`}
-                    aria-label={`${wordCount.toLocaleString()} of ${detectionLimitLabel} words, ${formatPageEstimate(pageEstimate)}`}
+                    aria-label={`${formatNumber(wordCount)} of ${detectionLimitLabel} words, ${formatPageEstimate(pageEstimate)}`}
                   >
                     <span className="detector-composer__count-words">
-                      {wordCount.toLocaleString()} /{" "}
+                      {formatNumber(wordCount)} /{" "}
                       <span className="detector-composer__limit">
                         {detectionLimitLabel}
                       </span>

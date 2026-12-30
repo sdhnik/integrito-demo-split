@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { WORDS_PER_PAGE } from "../utils/textMetrics";
+import { formatNumber, WORDS_PER_PAGE } from "../utils/textMetrics";
 import InlineCta from "../components/InlineCta";
 import "./Pricing.css";
 
@@ -54,10 +54,10 @@ const PLANS: Plan[] = [
 
 /** The most a plan covers if all credits go to one type of check: 1 credit = 1 page, similarity 2, image 3. */
 function covers({ credits, wordsPerCheck }: Plan, kind: Kind): string[] {
-  const text = `Up to ${(credits * WORDS_PER_PAGE).toLocaleString("en-US")} words of AI text`;
-  const similarity = `Up to ${(Math.floor(credits / 2) * WORDS_PER_PAGE).toLocaleString("en-US")} words of similarity`;
+  const text = `Up to ${formatNumber(credits * WORDS_PER_PAGE)} words of AI text`;
+  const similarity = `Up to ${formatNumber(Math.floor(credits / 2) * WORDS_PER_PAGE)} words of similarity`;
   const image = `Up to ${Math.floor(credits / 3)} images`;
-  const limit = `${wordsPerCheck.toLocaleString("en-US")} words per text check`;
+  const limit = `${formatNumber(wordsPerCheck)} words per text check`;
   return kind === "image" ? [image, text, similarity, limit] : [text, similarity, image, limit];
 }
 

@@ -55,6 +55,11 @@ export function countWords(text: string): number {
   return parts ? parts.length : 0;
 }
 
+/** Large numbers with a non-breaking space between thousands: 55 000. */
+export function formatNumber(n: number): string {
+  return n.toLocaleString("en-US").replace(/,/g, "\u00a0");
+}
+
 /** Estimated document pages from word count (0 → 0; otherwise ceil division). */
 export function estimatePages(wordCount: number): number {
   if (wordCount <= 0) return 0;
@@ -63,7 +68,7 @@ export function estimatePages(wordCount: number): number {
 
 export function formatPageEstimate(pages: number): string {
   const n = Math.max(0, pages);
-  return `≈ ${n.toLocaleString()} ${n === 1 ? "page" : "pages"}`;
+  return `≈ ${formatNumber(n)} ${n === 1 ? "page" : "pages"}`;
 }
 
 export function isOverDetectionWordLimit(wordCount: number): boolean {

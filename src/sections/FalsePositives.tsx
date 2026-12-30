@@ -37,7 +37,7 @@ function FalsePositives() {
           </p>
           <p className="section__lede">
             Our AI detector makes this mistake, too. We wrongly flagged 1.04% of
-            sentences out of 2,805 human-authored documents we checked. However,
+            sentences out of 2&nbsp;805 human-authored documents we checked. However,
             at the document level, this percentage drops to zero, as with our
             sentence-based approach, one flagged line doesn't condemn the whole
             paper.
@@ -53,7 +53,7 @@ function FalsePositives() {
               <dd className="is-accent">0%</dd>
             </div>
           </dl>
-          <p className="false-pos__basis">Based on 2,805 human-authored documents</p>
+          <p className="false-pos__basis">Based on 2&nbsp;805 human-authored documents</p>
         </div>
 
         <figure className="false-pos__figure">

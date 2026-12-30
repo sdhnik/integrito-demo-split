@@ -23,7 +23,7 @@ const ROWS: Row[] = [
 const STRENGTHS = {
   text: [
     ["Every sentence checked on its own", "You see the exact lines behind the score."],
-    ["0 of 2,805 human documents flagged", "One questionable line doesn't condemn the whole paper."],
+    ["0 of 2\u00a0805 human documents flagged", "One questionable line doesn't condemn the whole paper."],
     ["First check without sign-up", "Paste a text and look at the report before you decide."],
     ["PDF report", "Download the result and share it."],
   ],
@@ -92,7 +92,7 @@ function Comparison({ kind = "text" }: { kind?: "text" | "image" }) {
               </tbody>
             </table>
           </div>
-          <p className="comparison__note">Figures are each company's own published claims. Integrito: tested on 2,805 human-authored documents.</p>
+          <p className="comparison__note">Figures are each company's own published claims. Integrito: tested on 2&nbsp;805 human-authored documents.</p>
         </div>
       </div>
     </section>
