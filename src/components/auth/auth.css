@@ -52,8 +52,12 @@
   margin-inline: auto;
 }
 
+/* Same height as the landing header (its 44px button plus padding), so the logo stays put between pages */
 .auth__header {
-  padding: var(--space-5) var(--shell-pad-x);
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--btn-height) + 2 * var(--space-3));
+  padding-inline: var(--shell-pad-x);
 }
 
 .auth__header a {
@@ -745,7 +749,7 @@
   }
 
   .auth__header {
-    padding-block: 14px;
+    min-height: calc(var(--btn-height) + 2 * var(--space-2));
   }
 
   .auth__header img {
