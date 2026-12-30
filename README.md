@@ -16,10 +16,10 @@ Nothing here changes the site until it is pushed to `main`.
 
 **Only the text** (new design, wording from before the design review): in [`src/copy.ts`](src/copy.ts) set `DEFAULT_COPY` to `"original"` and push. To preview it first, open the site with `?copy=original` before the `#`, for example `https://sdhnik.github.io/integrito-demo-split/?copy=original#/image-detector`. Plans, credits, limits and the name "Similarity Checker" are the same in both versions.
 
-**The whole old version** (design and text, commit `61620ba`). It also brings back the old plans and "Plagiarism Checker":
+**The whole old version** (design and text, commit `2784656`), with the current plans and the name "Similarity Checker". Everything else in it is as it was before the review (commit `61620ba`):
 
 ```bash
-git rm -rq src && git checkout 61620ba -- src
+git rm -rq src && git checkout 2784656 -- src
 git commit -m "Return the landings to the version before the review" && git push origin HEAD:main
 ```
 
