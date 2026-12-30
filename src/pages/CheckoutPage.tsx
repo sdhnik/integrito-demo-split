@@ -99,7 +99,9 @@ function CheckoutPage({ choice, step, slow }: { choice: PlanChoice; step: Checko
         title="Confirming your payment"
         sub={`This usually takes a few seconds. You can leave this page, and ${plan.name} will turn on by itself.`}
         extra={<Working>Waiting for Stripe</Working>}
-      />
+      >
+        <a className="auth-btn auth-btn--ghost" href={home}>Back to the site</a>
+      </Result>
     ),
     success: (
       <Result

@@ -27,7 +27,7 @@ const PROVIDER_ICON: Record<Provider, ReactNode> = {
     </svg>
   ),
   Microsoft: (
-    <svg width="18" height="18" viewBox="0 0 21 21" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 21 21" aria-hidden="true" style={{ marginInline: 1 }}>
       <path fill="#F25022" d="M0 0h10v10H0z" />
       <path fill="#7FBA00" d="M11 0h10v10H11z" />
       <path fill="#00A4EF" d="M0 11h10v10H0z" />
