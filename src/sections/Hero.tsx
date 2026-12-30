@@ -5,9 +5,9 @@ import "./Hero.css";
  * Step 3.1.1 — Hero copy restored from Reference 01.
  * No eyebrow in the reference; spiral “AI TEXT DETECTOR” is not Hero copy.
  */
-function Hero({ title, lede }: { title?: ReactNode; lede?: ReactNode }) {
+function Hero({ title, lede, compact = false }: { title?: ReactNode; lede?: ReactNode; compact?: boolean }) {
   return (
-    <div className="hero-copy">
+    <div className={`hero-copy${compact ? " hero-copy--compact" : ""}`}>
       <h1 className="hero-copy__title">
         {title ?? (
           <>

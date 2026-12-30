@@ -104,7 +104,7 @@ export function highlightRevealAmount(
 }
 
 const CATEGORY_TITLE: Record<DetectionHighlightRange["category"], string> = {
-  "highly-likely": "Highly likely",
+  "highly-likely": "Likely AI-generated",
 };
 
 /**

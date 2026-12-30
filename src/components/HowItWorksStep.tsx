@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import "./HowItWorksStep.css";
 
 type HowItWorksStepProps = {
@@ -7,6 +8,8 @@ type HowItWorksStepProps = {
   description: string;
   /** Optional id for the heading (section aria-labelledby). */
   headingId?: string;
+  /** Still of the check window; shown where the scroll demo is off (tablet, phone). */
+  shot?: ReactNode;
 };
 
 /**
@@ -18,6 +21,7 @@ function HowItWorksStep({
   heading,
   description,
   headingId,
+  shot,
 }: HowItWorksStepProps) {
   return (
     <div className="how-it-works-step">
@@ -36,6 +40,7 @@ function HowItWorksStep({
         <p className="how-it-works-step__description editorial-lede">
           {description}
         </p>
+        {shot ? <div className="how-it-works-step__shot">{shot}</div> : null}
       </div>
     </div>
   );

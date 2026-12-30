@@ -4,14 +4,14 @@ import ImageComposer from "../../components/ImageComposer";
 import SpiralBackground from "../../components/SpiralBackground";
 import { DEMO_DESKTOP_MQ, type DemoStep } from "../../demo/demoExperience";
 import { useDemoScrollSteps } from "../../demo/useDemoScrollSteps";
-import BrandIntro from "../BrandIntro";
+import { ImageShot } from "../../components/StepShot";
 import Hero from "../Hero";
 import "../HowItWorks.css";
 import "../StorytellingStage.css";
 
 /**
  * Image detector first screen — same split stage as the text page:
- * Hero + sticky image check window, then Brand intro and 3 steps that
+ * Hero + sticky image check window, then 3 steps that
  * play a sample check in the window on desktop.
  */
 function useDesktop() {
@@ -49,6 +49,7 @@ function ImageStage() {
           <div className="split-grid__scene">
             <div className="editorial-section editorial-section--first">
               <Hero
+                compact
                 title={
                   <>
                     AI Image Detector:
@@ -69,14 +70,12 @@ function ImageStage() {
           </div>
 
           <div className="editorial-rail" aria-label="Editorial sections">
-            <section className="editorial-section" aria-labelledby="brand-intro-heading">
-              <BrandIntro />
-            </section>
             <section ref={step1Ref} className="editorial-section" aria-labelledby="how-it-works-heading" data-demo-step="1">
               <div className="how-it-works">
                 <header className="how-it-works__header">
                   <h2 id="how-it-works-heading" className="how-it-works__title">
-                    Spot AI in 3 simple steps
+                    Spot AI in{" "}
+                    <span className="how-it-works__keep">3 simple steps</span>
                   </h2>
                 </header>
                 <HowItWorksStep
@@ -84,6 +83,7 @@ function ImageStage() {
                   heading="Upload your image"
                   headingId="how-it-works-step-1"
                   description="Drag and drop your file or choose it from your computer. JPG, PNG and WebP are supported, up to 10 MB per image."
+                  shot={<ImageShot step={1} />}
                 />
               </div>
             </section>
@@ -94,6 +94,7 @@ function ImageStage() {
                   heading="Let the detector analyze"
                   headingId="how-it-works-step-2"
                   description="Our tool scans the picture for AI patterns at the pixel level, beyond watermarks and metadata, and gives a verdict within seconds."
+                  shot={<ImageShot step={2} />}
                 />
               </div>
             </section>
@@ -104,6 +105,7 @@ function ImageStage() {
                   heading="Get the result"
                   headingId="how-it-works-step-3"
                   description="See the probability of the picture being AI-generated and a heatmap that highlights areas with AI traces. We provide evidence; you choose whether to trust the image."
+                  shot={<ImageShot step={3} />}
                 />
               </div>
             </section>

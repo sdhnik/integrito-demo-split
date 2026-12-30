@@ -50,7 +50,7 @@ function DetectorResultView({
   const scoreLabel = `AI detection score ${displayedScore}%`;
   const legend =
     result.legend[0] ??
-    ({ category: "highly-likely", label: "Highly likely" } as const);
+    ({ category: "highly-likely", label: "Likely AI-generated sentences" } as const);
 
   return (
     <div
@@ -78,7 +78,7 @@ function DetectorResultView({
           {displayedScore}%
         </p>
         <div className="detector-composer__result-detail">
-          <p className="detector-composer__result-class">
+          <p className={`detector-composer__result-class${progress < 1 ? " is-pending" : ""}`}>
             {result.classification}
           </p>
           <div

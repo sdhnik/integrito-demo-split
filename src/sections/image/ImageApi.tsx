@@ -33,7 +33,7 @@ function ImageApi() {
             <code>
               {`{
   "file": "listing-photo.jpg",
-  "score": 93.4,
+  "score": 93,
   "verdict": "Potentially AI-generated",
   "heatmap": "https://…/heatmap.png",
   "report_pdf": "https://…/report.pdf"

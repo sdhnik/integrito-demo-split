@@ -13,7 +13,6 @@ type Sample = {
   id: string;
   tab: string;
   file: string;
-  score: number;
   sentences: [string, boolean][];
 };
 
@@ -22,7 +21,6 @@ const SAMPLES: Sample[] = [
     id: "human",
     tab: "Personal essay",
     file: "summer-job-essay.docx",
-    score: 14.35,
     sentences: [
       ["My first summer job was at a car wash two streets from our flat, and I hated it for about a week.", false],
       ["The foam got everywhere, my sneakers never dried, and the radio only played one station.", false],
@@ -35,12 +33,11 @@ const SAMPLES: Sample[] = [
     id: "mixed",
     tab: "Mixed draft",
     file: "community-garden-essay.docx",
-    score: 48.17,
     sentences: [
       ["When I started volunteering at the community garden, I expected to learn about tomatoes, not about people.", false],
       ["The first weeks were mostly weeding, next to Mrs. Okafor, who never stopped talking about her grandchildren.", false],
       ["Community gardens serve as vital hubs that foster social cohesion, promote sustainable practices, and enhance overall well-being.", true],
-      ["Furthermore, they provide invaluable opportunities for intergenerational learning and meaningful cultural exchange.", true],
+      ["On Saturdays a retired bus driver shows the kids how to build birdhouses, and most of them come out crooked.", false],
       ["Honestly, I still can't tell a weed from a carrot top half the time.", false],
       ["In conclusion, this transformative experience has profoundly shaped my understanding of community and responsibility.", true],
     ],
@@ -49,7 +46,6 @@ const SAMPLES: Sample[] = [
     id: "ai",
     tab: "AI-written letter",
     file: "cover-letter.docx",
-    score: 91.6,
     sentences: [
       ["I am writing to express my enthusiastic interest in the Marketing Coordinator position at your esteemed organization.", true],
       ["With a proven track record of delivering impactful campaigns, I am confident in my ability to drive meaningful results.", true],
@@ -66,6 +62,12 @@ const classify = (score: number) =>
 
 const words = (s: Sample) =>
   s.sentences.reduce((n, [t]) => n + t.split(/\s+/).length, 0);
+
+/* Score = share of words in highlighted sentences, so number and marks always agree */
+const scoreOf = (s: Sample) => {
+  const n = (list: Sample["sentences"]) => list.reduce((a, [t]) => a + t.split(/\s+/).length, 0);
+  return Math.round((100 * n(s.sentences.filter(([, ai]) => ai))) / n(s.sentences));
+};
 
 const reducedMotion = () =>
   typeof window !== "undefined" &&
@@ -99,7 +101,8 @@ function ResultsPreview() {
   const reportRef = useRef<HTMLDivElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const sample = SAMPLES[active];
-  const score = useCountUp(sample.score, seen);
+  const target = scoreOf(sample);
+  const score = useCountUp(target, seen);
 
   /* Start the reveal when the report first scrolls into view */
   useEffect(() => {
@@ -130,7 +133,7 @@ function ResultsPreview() {
   let aiIndex = 0;
 
   return (
-    <section className="section results-preview" aria-labelledby="results-preview-title">
+    <section className="section section--tint results-preview" aria-labelledby="results-preview-title">
       <div className="section__container">
         <header className="section__header">
           <h2 id="results-preview-title" className="section__title">
@@ -191,16 +194,16 @@ function ResultsPreview() {
             <aside className="results-preview__side">
               <div className="results-preview__summary" aria-live="polite">
                 <p className="results-preview__kicker">AI Detection Result</p>
-                <p className="results-preview__big" aria-label={`${sample.score}%`}>
-                  {score.toFixed(2)}%
+                <p className="results-preview__big" aria-label={`${target}%`}>
+                  {score.toFixed(0)}%
                 </p>
-                <p className="results-preview__class">{classify(sample.score)}</p>
+                <p className={`results-preview__class${score < target ? " is-pending" : ""}`}>{classify(target)}</p>
                 <div className="results-preview__bar" aria-hidden="true">
-                  <span style={{ width: `${seen ? sample.score : 0}%` }} />
+                  <span style={{ width: `${seen ? target : 0}%` }} />
                 </div>
                 <p className="results-preview__legend">
                   <i className="is-high" aria-hidden="true" />
-                  Highly likely
+                  Likely AI-generated sentences
                 </p>
                 <p className="results-preview__meta">{words(sample)} words · 1 page</p>
               </div>

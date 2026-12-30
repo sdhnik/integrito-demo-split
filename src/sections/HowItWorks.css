@@ -33,6 +33,7 @@
   color: var(--color-text);
   font-size: 32px;
   line-height: 40px;
+  text-wrap: balance;
 }
 
 .how-it-works .how-it-works-step {
@@ -61,4 +62,9 @@
   .how-it-works .how-it-works-step {
     margin-top: var(--space-6);
   }
+}
+
+/* The number never leaves its noun */
+.how-it-works__keep {
+  white-space: nowrap;
 }

@@ -11,9 +11,9 @@ export function goToDetector() {
   }, 600);
 }
 
-function InlineCta({ title, text, label }: { title: string; text?: string; label?: string }) {
+function InlineCta({ title, text }: { title: string; text?: string }) {
   const page = usePage();
-  label ??= page === "image" ? "Check your image" : "Check your text";
+  const label = page === "image" ? "Check your image" : "Check your text";
   return (
     <div className="inline-cta">
       <div className="inline-cta__copy">
@@ -22,7 +22,6 @@ function InlineCta({ title, text, label }: { title: string; text?: string; label
       </div>
       <button type="button" className="inline-cta__btn" onClick={goToDetector}>
         {label}
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
       </button>
     </div>
   );

@@ -66,3 +66,20 @@
     line-height: 26px;
   }
 }
+
+/* Phone: icon beside the title keeps the cards short */
+@media (max-width: 599px) {
+  .integrations__card {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .integrations__icon {
+    margin: 0;
+  }
+
+  .integrations__body {
+    grid-column: 1 / -1;
+  }
+}

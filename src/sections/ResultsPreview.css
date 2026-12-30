@@ -80,8 +80,8 @@
   min-height: var(--btn-height);
   padding: 0 var(--space-5);
   font: var(--weight-semibold) var(--btn-text) / 20px var(--font-sans);
-  color: var(--color-text-muted);
-  background: transparent;
+  color: var(--color-text);
+  background: var(--color-bg);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--btn-radius);
   cursor: pointer;
@@ -251,5 +251,18 @@
 
   .results-preview__btn {
     flex: 1 1 9rem;
+  }
+}
+
+/* The last tab fades out: a hint that the row scrolls */
+@media (max-width: 599px) {
+  .results-preview__tabs {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent);
+  }
+
+  .results-preview__tabs::after {
+    content: "";
+    flex: 0 0 48px;
   }
 }

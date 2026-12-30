@@ -8,14 +8,14 @@
   --composer-line: #dededc;
   --composer-text: #171717;
   --composer-muted: #6c6c71;
-  --composer-subtle: #707075;
+  --composer-subtle: #66666b;
   --composer-accent: #4361ff;
   --composer-accent-hover: #304be4;
   --composer-error: #c43c3c;
   --composer-radius: 9px;
   --composer-transition: 160ms ease;
   /* Soft purple reserved for AI text highlighting (Original / not brand blue). */
-  --ai-highlight: #e8dff8;
+  --ai-highlight: #d9caf5;
   --ai-highlight-text: #171717;
 
   box-sizing: border-box;
@@ -195,7 +195,7 @@
   --composer-accent: #4361ff;
   --composer-accent-hover: #5a74ff;
   --composer-error: #f07178;
-  --ai-highlight: #3a2f52;
+  --ai-highlight: #6c54a6;
   --ai-highlight-text: #f2f2f2;
 }
 
@@ -819,6 +819,17 @@
   border-left: 1px solid var(--composer-line);
 }
 
+/* While a text is analyzed the counter gives its place to the status, so the text stays uncovered */
+.detector-composer__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+  color: var(--color-brand);
+}
+
 .detector-composer__count.is-over-limit {
   color: var(--composer-error);
   font-weight: var(--weight-semibold);
@@ -1059,4 +1070,69 @@
     justify-content: center;
     text-align: center;
   }
+}
+
+/* The verdict waits for the counter, so a half-counted number never sits beside it */
+.detector-composer__result-class.is-pending,
+.results-preview__class.is-pending {
+  visibility: hidden;
+}
+
+.detector-composer__sample {
+  flex-shrink: 0;
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--composer-muted);
+}
+
+.detector-composer__sample button,
+.detector-composer__hint button {
+  padding: 10px 0;
+  margin: -10px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.detector-composer__hint {
+  flex-shrink: 0;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-brand) 10%, var(--color-bg-elevated));
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--color-text);
+}
+
+.detector-composer__hint svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--color-brand);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* Quiet ground around the check window: the spiral never runs behind its captions */
+.workspace-rail__seat {
+  position: relative;
+}
+
+.detector-composer:not(.is-expanded) {
+  background: var(--color-bg);
+  border-radius: 16px;
+  box-shadow: 0 0 24px 22px var(--color-bg);
 }

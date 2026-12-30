@@ -17,7 +17,7 @@
   min-height: var(--btn-height);
   padding: 0 var(--space-5);
   font: var(--weight-semibold) var(--btn-text) / 20px var(--font-sans);
-  color: var(--color-text-muted);
+  color: var(--color-text);
   background: transparent;
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--btn-radius);
@@ -40,12 +40,12 @@
 
 .mission__panel {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
   gap: var(--space-10);
   align-items: center;
-  padding: var(--space-8);
+  padding: var(--space-6) var(--space-6) var(--space-6) var(--space-8);
   border-radius: var(--radius-lg);
-  background: var(--color-surface);
+  background: var(--color-tint);
   animation: mission-in var(--duration-normal) var(--ease-standard);
 }
 
@@ -93,15 +93,10 @@
   color: var(--color-text-muted);
 }
 
-.mission__line {
-  display: block;
-  height: 10px;
-  border-radius: 5px;
-  background: var(--color-surface);
-}
-
-.mission__line.is-flagged {
-  background: var(--hl-ai-strong);
+.mission__text {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 28px;
 }
 
 @media (max-width: 899px) {
@@ -144,16 +139,45 @@
   }
 }
 
-/* Many audiences (image page): on desktop all tabs visible as an even 4-column grid, no sideways scroll */
+/* Many audiences (image page): on desktop a list on the left, the panel on the right. All stay visible. */
 @media (min-width: 1024px) {
-  .mission__tabs--grid {
+  .mission__side {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    overflow: visible;
-    scroll-snap-type: none;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: stretch;
   }
 
-  .mission__tabs--grid .mission__tab {
+  .mission__side .mission__tabs {
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .mission__side .mission__tab {
+    min-height: 48px;
     padding-inline: var(--space-4);
+    text-align: left;
+    border-color: transparent;
+  }
+
+  .mission__side .mission__panel {
+    gap: var(--space-8);
+    padding: var(--space-6) var(--space-8);
+  }
+}
+
+/* The last tab fades out: a hint that the row scrolls */
+@media (max-width: 599px) {
+  .mission__tabs {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 72px), transparent);
+  }
+
+  .mission__tabs::after {
+    content: "";
+    flex: 0 0 48px;
   }
 }

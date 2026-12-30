@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import HeatmapImage from "../../components/HeatmapImage";
+import HeatmapImage, { HeatLegend } from "../../components/HeatmapImage";
 import InlineCta from "../../components/InlineCta";
 import { classifyImage, IMAGE_SAMPLES } from "../../image/imageSamples";
 import "../ResultsPreview.css";
@@ -69,7 +69,7 @@ function ImageResultsPreview() {
   };
 
   return (
-    <section className="section results-preview" aria-labelledby="results-preview-title">
+    <section className="section section--tint results-preview" aria-labelledby="results-preview-title">
       <div className="section__container">
         <header className="section__header">
           <h2 id="results-preview-title" className="section__title">
@@ -128,23 +128,24 @@ function ImageResultsPreview() {
               <div className="results-preview__summary" aria-live="polite">
                 <p className="results-preview__kicker">AI Detection Result</p>
                 <p className="results-preview__big" aria-label={`${sample.score}%`}>
-                  {score.toFixed(2)}%
+                  {score.toFixed(0)}%
                 </p>
-                <p className="results-preview__class">{classifyImage(sample.score)}</p>
+                <p className={`results-preview__class${score < sample.score ? " is-pending" : ""}`}>{classifyImage(sample.score)}</p>
                 <div className="results-preview__bar" aria-hidden="true">
                   <span style={{ width: `${seen ? sample.score : 0}%` }} />
                 </div>
                 <p className="results-preview__legend image-rp__legend">
-                  <span className="heat-swatch" aria-hidden="true" />
-                  AI traces on the heatmap
+                  <HeatLegend blobs={sample.blobs} />
                 </p>
                 <p className="results-preview__meta">{sample.meta}</p>
               </div>
 
               <div className="results-preview__actions image-rp__actions">
-                <button type="button" className="image-rp__toggle" aria-pressed={heatOn} onClick={() => setHeatOn((v) => !v)}>
-                  {heatOn ? "Hide heatmap" : "Show heatmap"}
-                </button>
+                {sample.blobs.length > 0 ? (
+                  <button type="button" className="image-rp__toggle" aria-pressed={heatOn} onClick={() => setHeatOn((v) => !v)}>
+                    {heatOn ? "Hide heatmap" : "Show heatmap"}
+                  </button>
+                ) : null}
                 <button type="button" className="results-preview__btn">Download PDF</button>
               </div>
             </aside>

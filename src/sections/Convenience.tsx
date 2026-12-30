@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import "./Convenience.css";
 
 /**
- * "AI detection, but make it convenient" — 5 features.
+ * "AI detection, but make it convenient" — 4 features.
  * Desktop: list left, visual right that follows the selected feature.
  * Phone/tablet: accordion, visual sits inside the open item.
  */
@@ -29,28 +29,6 @@ function VisualScan() {
         <span className="conv-vis__btn">Download PDF</span>
       </div>
     </div>
-  );
-}
-
-const MODELS = [
-  ["OpenAI", "GPT models"],
-  ["Google", "Gemini"],
-  ["Anthropic", "Claude"],
-  ["xAI", "Grok"],
-];
-
-function VisualModels() {
-  return (
-    <ul className="conv-vis conv-vis--models">
-      {MODELS.map(([vendor, model]) => (
-        <li key={vendor}>
-          <span className="conv-vis__dot" aria-hidden="true" />
-          <span className="conv-vis__model">{model}</span>
-          <span className="conv-vis__vendor">{vendor}</span>
-          <span className="conv-vis__check" aria-label="Detected">✓</span>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -117,16 +95,11 @@ function VisualLanguages() {
 
 export type ConvenienceFeature = { title: string; body: string; visual: ReactNode };
 
-const FEATURES: ConvenienceFeature[] = [
+export const TEXT_FEATURES: ConvenienceFeature[] = [
   {
     title: "Real-time AI scanning",
     body: "Highlighted sentences with potential AI traces, a probability score you interpret according to your task, all in one report you can download and share as a PDF.",
     visual: <VisualScan />,
-  },
-  {
-    title: "Multi-model detection",
-    body: "Not only a ChatGPT detector! Our tool is trained and tested to recognize the most recent models by Google, Anthropic, OpenAI, and xAI, making it efficient regardless of whether you need a GPT detector, Gemini, or Claude Sonnet detection.",
-    visual: <VisualModels />,
   },
   {
     title: "Plagiarism checker integration",
@@ -145,60 +118,43 @@ const FEATURES: ConvenienceFeature[] = [
   },
 ];
 
-function Convenience({
-  title = "AI detection, but make it convenient",
-  features = FEATURES,
-}: {
-  title?: string;
-  features?: ConvenienceFeature[];
-}) {
+/** Feature list left, visual right; an accordion on tablet and phone. Lives inside TrustSection. */
+function FeatureList({ features }: { features: ConvenienceFeature[] }) {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="section convenience" aria-labelledby="convenience-title">
-      <div className="section__container">
-        <header className="section__header">
-          <h2 id="convenience-title" className="section__title">
-            {title}
-          </h2>
-        </header>
+    <div className="convenience__grid">
+      <ul className="convenience__list">
+        {features.map((f, i) => {
+          const open = i === active;
+          return (
+            <li key={f.title} className={`convenience__item${open ? " is-open" : ""}`}>
+              <button
+                type="button"
+                className="convenience__trigger"
+                aria-expanded={open}
+                aria-controls={`conv-panel-${i}`}
+                onClick={() => setActive(i)}
+              >
+                <span className="convenience__title">{f.title}</span>
+                <span className="convenience__sign" aria-hidden="true" />
+              </button>
+              <div id={`conv-panel-${i}`} className="convenience__panel" hidden={!open}>
+                <p className="convenience__body editorial-lede">{f.body}</p>
+                <div className="convenience__inline-visual">{f.visual}</div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
 
-        <div className="convenience__grid">
-          <ol className="convenience__list">
-            {features.map((f, i) => {
-              const open = i === active;
-              return (
-                <li key={f.title} className={`convenience__item${open ? " is-open" : ""}`}>
-                  <button
-                    type="button"
-                    className="convenience__trigger"
-                    aria-expanded={open}
-                    aria-controls={`conv-panel-${i}`}
-                    onClick={() => setActive(i)}
-                  >
-                    <span className="convenience__num editorial-numeral">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="convenience__title">{f.title}</span>
-                  </button>
-                  <div id={`conv-panel-${i}`} className="convenience__panel" hidden={!open}>
-                    <p className="convenience__body editorial-lede">{f.body}</p>
-                    <div className="convenience__inline-visual">{f.visual}</div>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-
-          <div className="convenience__stage" aria-hidden="true">
-            <div key={active} className="convenience__stage-inner">
-              {features[active].visual}
-            </div>
-          </div>
+      <div className="convenience__stage" aria-hidden="true">
+        <div key={active} className="convenience__stage-inner">
+          {features[active].visual}
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 
-export default Convenience;
+export default FeatureList;

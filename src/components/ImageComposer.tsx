@@ -12,7 +12,7 @@ import {
   type HeatBlob,
 } from "../image/imageSamples";
 import type { DemoStep } from "../demo/demoExperience";
-import HeatmapImage from "./HeatmapImage";
+import HeatmapImage, { HeatLegend } from "./HeatmapImage";
 import "./DetectorComposer.css";
 import "./ImageComposer.css";
 
@@ -108,7 +108,6 @@ function ImageComposer({ demoStep = null }: { demoStep?: DemoStep }) {
     setPicked(null);
     setPhase("idle");
     setError("");
-    setHeatOn(true);
   };
 
   const accept = (file: File) => {
@@ -204,8 +203,8 @@ function ImageComposer({ demoStep = null }: { demoStep?: DemoStep }) {
         : view === "error"
           ? "Nothing was uploaded."
           : view === "ready"
-            ? "Your image stays in your browser in this preview."
-            : "Your images stay in your browser in this preview.";
+            ? "Your image stays confidential and is never published."
+            : "Your images stay confidential and are never published.";
 
   return (
     <section
@@ -252,19 +251,18 @@ function ImageComposer({ demoStep = null }: { demoStep?: DemoStep }) {
           <div className="detector-composer__result image-composer__result" role="region" aria-label={isDemo ? "AI detection demonstration result" : "AI detection preview result"}>
             <p className="detector-composer__result-kicker">AI Detection Result</p>
             <div className="detector-composer__result-score-row">
-              <p className="detector-composer__result-score" aria-label={`AI detection score ${shown.score.toFixed(2)}%`}>
-                {score.toFixed(2)}%
+              <p className="detector-composer__result-score" aria-label={`AI detection score ${shown.score.toFixed(0)}%`}>
+                {score.toFixed(0)}%
               </p>
               <div className="detector-composer__result-detail">
-                <p className="detector-composer__result-class">{classifyImage(shown.score)}</p>
+                <p className={`detector-composer__result-class${reveal < 1 ? " is-pending" : ""}`}>{classifyImage(shown.score)}</p>
                 <div className="detector-composer__result-bar" aria-hidden="true">
                   <div className="detector-composer__result-bar-track">
                     <div className="detector-composer__result-bar-fill" style={{ width: `${score}%` }} />
                   </div>
                 </div>
                 <p className="detector-composer__result-legend">
-                  <span className="heat-swatch" aria-hidden="true" />
-                  AI traces on the heatmap
+                  <HeatLegend blobs={shown.blobs} />
                 </p>
               </div>
             </div>
@@ -326,12 +324,13 @@ function ImageComposer({ demoStep = null }: { demoStep?: DemoStep }) {
 
         {view === "idle" || view === "error" ? (
           <div className="image-composer__samples">
-            <span className="image-composer__samples-label">No image at hand? Try a sample:</span>
+            <span className="image-composer__samples-label">No image at hand? Try a sample</span>
             <ul>
               {IMAGE_SAMPLES.map((s, i) => (
                 <li key={s.id}>
-                  <button type="button" className="image-composer__thumb" onClick={() => pickSample(i)} aria-label={`Use sample: ${s.tab}`} title={s.tab}>
+                  <button type="button" className="image-composer__thumb" onClick={() => pickSample(i)} aria-label={`Use sample: ${s.tab}`}>
                     <img src={s.src} alt="" />
+                    <span>{s.tab}</span>
                   </button>
                 </li>
               ))}
@@ -343,13 +342,15 @@ function ImageComposer({ demoStep = null }: { demoStep?: DemoStep }) {
           <div className="detector-composer__tools">
             {view === "result" ? (
               <>
-                <button type="button" className="detector-composer__paste" onClick={() => setHeatOn((v) => !v)} aria-pressed={heatOn} disabled={isDemo}>
-                  <svg viewBox="0 0 20 20" aria-hidden="true">
-                    <path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z" />
-                    <circle cx="10" cy="10" r="2.5" />
-                  </svg>
-                  {heatOn ? "Hide heatmap" : "Show heatmap"}
-                </button>
+                {shown && shown.blobs.length > 0 ? (
+                  <button type="button" className="detector-composer__paste" onClick={() => setHeatOn((v) => !v)} aria-pressed={heatOn} disabled={isDemo}>
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z" />
+                      <circle cx="10" cy="10" r="2.5" />
+                    </svg>
+                    {heatOn ? "Hide heatmap" : "Show heatmap"}
+                  </button>
+                ) : null}
                 <button type="button" className="detector-composer__paste image-composer__pdf" disabled={isDemo}>
                   <svg viewBox="0 0 20 20" aria-hidden="true">
                     <path d="M10 3v9m-4-4 4 4 4-4M4 15h12" />
@@ -379,17 +380,16 @@ function ImageComposer({ demoStep = null }: { demoStep?: DemoStep }) {
           </div>
           {view === "result" && !isDemo ? (
             <button type="button" className="detector-composer__detect" onClick={reset}>
-              New check <span aria-hidden="true">↗</span>
+              New check
             </button>
           ) : (
             <button
               type="button"
               className="detector-composer__detect"
-              onClick={view === "error" ? openPicker : detect}
-              disabled={isDemo || view === "processing" || view === "idle"}
-              title={view === "idle" ? "Upload an image to get started." : undefined}
+              onClick={view === "ready" && !isDemo ? detect : openPicker}
+              disabled={!isDemo && view === "processing"}
             >
-              {view === "processing" ? "Analyzing..." : view === "error" ? "Upload again" : "Detect AI"} <span aria-hidden="true">↗</span>
+              {view === "processing" ? "Analyzing..." : view === "error" ? "Upload again" : "Detect AI"}
             </button>
           )}
         </div>

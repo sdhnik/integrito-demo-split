@@ -26,7 +26,7 @@ export const IMAGE_SAMPLES: ImageSample[] = [
     file: "sea-view-terrace.jpg",
     src: rental,
     alt: "Sample listing photo: a villa terrace with an infinity pool and a sea view at sunset",
-    score: 93.4,
+    score: 93,
     meta: "2400 × 1600 · JPG · 3.8 MB",
     blobs: [
       { x: 23, y: 40, r: 16, k: 1 },
@@ -42,7 +42,7 @@ export const IMAGE_SAMPLES: ImageSample[] = [
     file: "used-phone-listing.png",
     src: phone,
     alt: "Sample marketplace photo: a used smartphone with a cable and a box on a wooden table",
-    score: 61.8,
+    score: 62,
     meta: "1800 × 1200 · PNG · 2.1 MB",
     blobs: [
       { x: 54, y: 62, r: 15, k: 1 },
@@ -55,9 +55,9 @@ export const IMAGE_SAMPLES: ImageSample[] = [
     file: "hills-gouache.webp",
     src: artwork,
     alt: "Sample artwork: a hand-painted landscape with hills and a tree",
-    score: 6.2,
+    score: 6,
     meta: "3000 × 2000 · WebP · 4.6 MB",
-    blobs: [{ x: 66, y: 38, r: 7, k: 0.35 }],
+    blobs: [],
   },
 ];
 
@@ -84,13 +84,13 @@ export function mockImageResult(file: File): { score: number; blobs: HeatBlob[] 
   const key = `${file.name}:${file.size}:${file.lastModified}`;
   for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
   const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
-  const score = Math.round((4 + rnd() * 92) * 100) / 100;
-  const count = score >= 50 ? 3 + Math.floor(rnd() * 3) : 1;
+  const score = Math.round(4 + rnd() * 92);
+  const count = score >= 50 ? 3 + Math.floor(rnd() * 3) : 0;
   const blobs = Array.from({ length: count }, () => ({
     x: 15 + rnd() * 70,
     y: 15 + rnd() * 70,
-    r: score >= 50 ? 10 + rnd() * 16 : 6 + rnd() * 5,
-    k: score >= 50 ? 0.55 + rnd() * 0.45 : 0.3,
+    r: 8 + rnd() * 12,
+    k: 0.55 + rnd() * 0.45,
   }));
   return { score, blobs };
 }

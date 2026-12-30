@@ -90,6 +90,15 @@
   flex-shrink: 0;
 }
 
+.heat-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-muted);
+}
+
 /* Small image visuals inside feature / audience cards */
 .image-vis__img {
   aspect-ratio: 3 / 2;

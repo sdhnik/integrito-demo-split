@@ -14,27 +14,23 @@ import type { TrustPoint } from "../TrustSection";
  */
 const [rental, phone, artwork] = IMAGE_SAMPLES;
 
-export const IMAGE_TRUST_STATS = [
-  ["96%", "accuracy"],
-  ["1.2m+", "files analyzed"],
-  ["100k+", "users trust us"],
-] as const;
-
 export const IMAGE_TRUST_POINTS: TrustPoint[] = [
   {
-    n: "01",
-    title: "96% accuracy",
-    body: "The confidence you need to make decisions. AI Image Detector catches AI patterns at the pixel level, beyond watermarking and obvious AI traits, and spots signs not visible to the naked eye.",
+    value: "96%",
+    title: "accuracy",
+    body: "AI patterns are caught at the pixel level, including signs not visible to the naked eye.",
   },
   {
-    n: "02",
-    title: "Evident result",
-    body: "Heatmap analysis highlights AI manipulations right on the picture. Instead of a bare number, you see which areas raised the flag. We provide evidence; you choose whether to trust the image.",
-  },
-  {
-    n: "03",
+    // drop crossed out
+    icon: <><path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5z" /><path d="M4 20L20 4" /></>,
     title: "No watermarks or metadata needed",
-    body: "AI Image Checker goes beyond watermarks and metadata, analyzing the picture on the pixel level and providing an accurate result even when AI watermarks were removed or never added.",
+    body: "The result holds even when AI watermarks were removed or never added.",
+  },
+  {
+    // picture with a marked spot
+    icon: <><rect x="3" y="4.5" width="18" height="15" rx="2" /><circle cx="14.5" cy="11" r="3.2" /><circle cx="14.5" cy="11" r="0.6" /><path d="M3 16l4.5-4.5 3 3" /></>,
+    title: "Heatmap with every result",
+    body: "Instead of a bare number, you see which areas raised the flag. You choose whether to trust the image.",
   },
 ];
 
@@ -126,7 +122,7 @@ function AudienceVisual({ label, src, blobs, ai }: { label: string; src: string;
         <span>{label}</span>
         <span className="mission__doc-flag">{ai ? "AI traces found" : "No AI traces"}</span>
       </div>
-      <HeatmapImage className="image-vis__img" src={src} alt="" blobs={blobs} />
+      <HeatmapImage className="image-vis__img" src={src} alt="" blobs={ai ? blobs : []} />
     </div>
   );
 }
@@ -164,9 +160,9 @@ export const IMAGE_SAFETY = [
 /* ——— Pricing (SAMPLE) ——— */
 
 export const IMAGE_PLANS = [
-  { name: "Free", monthly: 0, yearly: 0, blurb: "Try the detector on a few images.", features: ["5 image checks per month", "Up to 10 MB per image", "Score and heatmap", "JPG, PNG, WebP"], cta: "Start for free" },
+  { name: "Free", monthly: 0, yearly: 0, blurb: "Try the detector on a few images.", features: ["5 image checks per month", "Up to 10 MB per image", "Score and heatmap", "JPG, PNG, WebP"], cta: "Check your image", toDetector: true },
   { name: "Pro", monthly: 14, yearly: 10, blurb: "For journalists, sellers and creators.", features: ["Unlimited image checks", "Photoshop edits detection", "PDF reports", "Check history", "AI text detector included"], cta: "Start free trial", featured: true },
-  { name: "Team", monthly: 39, yearly: 29, blurb: "For newsrooms, marketplaces and KYC teams.", features: ["Everything in Pro", "5 seats included", "Bulk checks", "Priority support", "API access"], cta: "Contact sales" },
+  { name: "Team", monthly: 39, yearly: 29, blurb: "For newsrooms, marketplaces and KYC teams.", features: ["Everything in Pro", "5 seats included", "Bulk checks", "Priority support"], cta: "Start free trial" },
 ];
 
 /* ——— Reviews (SAMPLE) ——— */
@@ -186,6 +182,5 @@ export const IMAGE_FAQ: [string, string][] = [
   ["Is AI Image Detector free to use?", "Some AI Image Detectors are free to use. Integrito AI Image Checker provides a free trial and flexible pricing options."],
   ["Does AI Image Detector work without watermarks or metadata?", "AI Image Checker goes beyond watermarks and metadata, analyzing the picture on pixel level and providing an accurate result even without AI watermarks."],
   ["What image formats can I check for AI?", "AI Image Detector supports the most common image formats: JPG, PNG and WebP, up to 10 MB per image."],
-  ["Do you have API access for AI Image Detector?", "Yes, absolutely. You can implement Integrito AI Image Check into any workflow."],
   ["Can AI Image Detector check real photos?", "Sure! You can use Integrito AI Image Detector for profile pictures, images on dating apps, photographs from news, or any other materials."],
 ];

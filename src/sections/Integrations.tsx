@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import ActivityReport from "./ActivityReport";
 import "./Integrations.css";
 
 /** "Check wherever you text" — 4 integration cards (Pangram enterprise cards pattern). */
@@ -23,7 +24,7 @@ const ITEMS = [
     ),
   },
   {
-    title: "Google Docs add-on for writing",
+    title: "Google Docs add-\u2060on for writing",
     body: "Ensure your writing sounds original right in the process! Google Docs add-on evaluates your document's authenticity without extra steps.",
     icon: (
       <Icon>
@@ -73,6 +74,7 @@ function Integrations() {
             </li>
           ))}
         </ul>
+        <ActivityReport />
       </div>
     </section>
   );

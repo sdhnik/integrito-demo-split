@@ -208,8 +208,8 @@
   top: 0;
   height: 100%;
   opacity: 0.4;
-  -webkit-mask-image: radial-gradient(circle farthest-side, #00000040 0%, #0000008c 22%, #000 42%, #000 85%, transparent 100%);
-  mask-image: radial-gradient(circle farthest-side, #00000040 0%, #0000008c 22%, #000 42%, #000 85%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle farthest-side, transparent 0%, transparent 50%, #000 66%, #000 85%, transparent 100%);
+  mask-image: radial-gradient(circle farthest-side, transparent 0%, transparent 50%, #000 66%, #000 85%, transparent 100%);
   -webkit-mask-composite: source-over;
   mask-composite: add;
 }
@@ -232,5 +232,20 @@
     left: -60%;
     width: 220%;
     height: 150%;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1199px) {
+  .spiral-background.spiral-background--finale {
+    -webkit-mask-image: radial-gradient(circle farthest-side, transparent 0%, transparent 64%, #000 78%, #000 90%, transparent 100%);
+    mask-image: radial-gradient(circle farthest-side, transparent 0%, transparent 64%, #000 78%, #000 90%, transparent 100%);
+  }
+}
+
+/* Narrow screens: the copy fills the width, so rings show only above and below it */
+@media (max-width: 760px) {
+  .spiral-background.spiral-background--finale {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 12%, transparent 27%, transparent 76%, #000 90%, #000 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 12%, transparent 27%, transparent 76%, #000 90%, #000 100%);
   }
 }

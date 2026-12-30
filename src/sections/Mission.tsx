@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Fragment, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import "./Mission.css";
 
 /** "Our AI detector, your mission" — 4 audiences as tabs (Pangram industries pattern). */
@@ -7,7 +7,8 @@ export type Audience = {
   tab: string;
   body: string;
   doc: string;
-  lines: readonly number[];
+  /** A short passage from that audience's world: [sentence, flagged] */
+  lines: readonly (readonly [string, boolean])[];
   /** Replaces the schematic document when given (image page) */
   visual?: ReactNode;
 };
@@ -18,30 +19,52 @@ const AUDIENCES: Audience[] = [
     tab: "Content creators & marketers",
     body: "Guarantee SEO content quality, avoid AI detection penalties, and ensure good ranking so your message reaches your target audience.",
     doc: "Blog post",
-    lines: [1, 0, 0, 0, 1, 0, 0],
+    lines: [
+      ["We tested the new grinder for three weeks in our own kitchen.", false],
+      ["In today's fast-paced world, choosing the right coffee grinder has never been more important.", true],
+      ["The burrs clogged twice, both times with oily beans.", false],
+    ],
   },
   {
     id: "education",
     tab: "Students & educators",
     body: "Check AI before submitting your work as a student and automate the detection routine as a teacher to protect academic integrity and promote honest work.",
     doc: "Essay",
-    lines: [0, 0, 1, 0, 0, 0, 0],
+    lines: [
+      ["My grandfather kept a ration card from 1947 in his wallet.", false],
+      ["The post-war era represents a pivotal chapter that profoundly reshaped European society.", true],
+      ["He never told us why he kept it.", false],
+    ],
   },
   {
     id: "newsrooms",
     tab: "Newsrooms & editors",
     body: "High-quality journalism requires fact-checking and content originality. AI detection ensures both, protecting the media's reputation and preventing fake news risks.",
     doc: "News article",
-    lines: [0, 0, 0, 0, 0, 1, 0],
+    lines: [
+      ["The council voted 7 to 4 on Tuesday to close the Elm Street bridge.", false],
+      ["This decision underscores the growing importance of sustainable urban infrastructure.", true],
+      ["Repairs are expected to start in March.", false],
+    ],
   },
   {
     id: "hr",
     tab: "HR & recruitment",
     body: "Authenticity matters the most when it comes to people. AI detector will streamline your workflow, helping to filter out applications and ensure transparency at every step.",
     doc: "Cover letter",
-    lines: [0, 1, 1, 0, 0, 0, 0],
+    lines: [
+      ["I ran the front desk of a dental clinic for two years.", false],
+      ["I am a highly motivated professional with a proven track record of excellence.", true],
+      ["I excel at leveraging synergies across cross-functional teams.", true],
+      ["I also fixed the printer, which nobody else could.", false],
+    ],
   },
 ];
+
+const flaggedLabel = (lines: Audience["lines"]) => {
+  const n = lines.filter(([, flag]) => flag).length;
+  return `${n} ${n === 1 ? "sentence" : "sentences"} flagged`;
+};
 
 function Mission({
   title = "Our AI detector, your mission",
@@ -55,7 +78,7 @@ function Mission({
   const a = audiences[active];
 
   const onKey = (e: KeyboardEvent) => {
-    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
     if (!d) return;
     e.preventDefault();
     const next = (active + d + audiences.length) % audiences.length;
@@ -73,7 +96,8 @@ function Mission({
           </h2>
         </header>
 
-        <div className={`mission__tabs${audiences.length > 5 ? " mission__tabs--grid" : ""}`} role="tablist" aria-label="Audiences" onKeyDown={onKey}>
+        <div className={audiences.length > 5 ? "mission__side" : undefined}>
+        <div className="mission__tabs" role="tablist" aria-label="Audiences" onKeyDown={onKey}>
           {audiences.map((x, i) => (
             <button
               key={x.id}
@@ -108,19 +132,19 @@ function Mission({
           <div className="mission__doc card" aria-hidden="true">
             <div className="mission__doc-head">
               <span>{a.doc}</span>
-              <span className="mission__doc-flag">
-                {a.lines.filter(Boolean).length} flagged
-              </span>
+              <span className="mission__doc-flag">{flaggedLabel(a.lines)}</span>
             </div>
-            {a.lines.map((flag, i) => (
-              <span
-                key={i}
-                className={`mission__line${flag ? " is-flagged" : ""}`}
-                style={{ width: `${[96, 88, 92, 74, 90, 84, 52][i]}%` }}
-              />
-            ))}
+            <p className="mission__text">
+              {a.lines.map(([text, flag], i) => (
+                <Fragment key={text}>
+                  {i > 0 && " "}
+                  {flag ? <mark className="mark-ai mark-ai--strong">{text}</mark> : text}
+                </Fragment>
+              ))}
+            </p>
           </div>
           )}
+        </div>
         </div>
       </div>
     </section>

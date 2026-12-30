@@ -70,3 +70,18 @@
     line-height: 72px;
   }
 }
+
+/* Longer headline (image page): one step smaller, so it holds three lines */
+@media (min-width: 1200px) {
+  .hero-copy--compact .hero-copy__title {
+    font-size: 46px;
+    line-height: 54px;
+  }
+}
+
+@media (min-width: 1366px) {
+  .hero-copy--compact .hero-copy__title {
+    font-size: 52px;
+    line-height: 60px;
+  }
+}

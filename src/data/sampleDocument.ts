@@ -6,6 +6,7 @@
 
 import {
   HIGHLY_LIKELY_LEGEND,
+  highlightedShare,
   type DetectionResultData,
   type DetectionHighlightCategory,
   type DetectionHighlightRange,
@@ -27,6 +28,8 @@ export const SAMPLE_DOCUMENT_TEXT = [
   "",
   "However, I believe that small everyday decisions can be just as important.",
   "",
+  "My grandmother said the same thing while she peeled potatoes, and I only understood it after I moved out.",
+  "",
   "Every morning, we make choices without thinking much about them.",
   "",
   "We decide whether to exercise, read a book, call a friend, or spend another hour scrolling through social media.",
@@ -35,9 +38,6 @@ export const SAMPLE_DOCUMENT_TEXT = [
   "",
   "Over time, our habits influence our health, relationships, and opportunities.",
 ].join("\n");
-
-/** Exact illustrative score from the product brief — never randomized. */
-export const SAMPLE_DETECTION_SCORE = 81.59;
 
 function rangeFor(snippet: string): SampleHighlightRange {
   const start = SAMPLE_DOCUMENT_TEXT.indexOf(snippet);
@@ -51,20 +51,18 @@ function rangeFor(snippet: string): SampleHighlightRange {
   };
 }
 
-const SAMPLE_HIGHLIGHTS: SampleHighlightRange[] = [
-  rangeFor(
-    "However, I believe that small everyday decisions can be just as important.",
-  ),
-  rangeFor(
-    "One decision may seem insignificant, but repeated choices slowly become habits.",
-  ),
-].sort((a, b) => a.start - b.start);
+/** The one line that reads as human; everything else is highlighted. */
+const HUMAN_LINE = "My grandmother";
+
+const SAMPLE_HIGHLIGHTS: SampleHighlightRange[] = SAMPLE_DOCUMENT_TEXT.split("\n")
+  .filter((line) => line && !line.startsWith(HUMAN_LINE))
+  .map(rangeFor);
 
 export const SAMPLE_DETECTION_REPORT: SampleDetectionReport = {
   id: "sample-report-v18",
   documentTitle: SAMPLE_DOCUMENT_TITLE,
   text: SAMPLE_DOCUMENT_TEXT,
-  score: SAMPLE_DETECTION_SCORE,
+  score: highlightedShare(SAMPLE_DOCUMENT_TEXT, SAMPLE_HIGHLIGHTS),
   classification: "Potentially AI-generated",
   highlights: SAMPLE_HIGHLIGHTS,
   legend: [HIGHLY_LIKELY_LEGEND],

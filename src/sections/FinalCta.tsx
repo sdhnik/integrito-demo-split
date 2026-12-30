@@ -1,13 +1,12 @@
-import logoWhite from "../assets/integrito-logo-white.svg";
+import logoWhite from "../assets/integrito-mark-white.svg";
 import { goToDetector } from "../components/InlineCta";
 import SpiralBackground from "../components/SpiralBackground";
-import { PAGE_HASH } from "../page";
+import { PAGE_HASH, usePage } from "../page";
 import "./FinalCta.css";
 
 /** Closing CTA from the doc (with the first-screen spiral) + site footer (structure after Pangram; product links are live, the rest are placeholders). */
 const FOOTER = [
-  ["Products", ["AI Text Detector", "AI Image Detector", "Plagiarism Checker"]],
-  ["Integrations", ["Browser extension", "Google Docs add-on", "LMS integrations", "API"]],
+  ["Products", ["AI Text Detector", "AI Image Detector"]],
   ["Company", ["About", "Pricing", "Contact", "Blog"]],
 ] as const;
 
@@ -19,15 +18,11 @@ const PRODUCT_HREF: Record<string, string> = {
 function FinalCta({
   title = "Always authentic. Always efficient.",
   lede = "Try Integrito now and never question your content's origin!",
-  cta = "Free trial",
-  toDetector = false,
 }: {
   title?: string;
   lede?: string;
-  cta?: string;
-  /** Button scrolls back to the check window instead of the (placeholder) trial */
-  toDetector?: boolean;
 }) {
+  const page = usePage();
   return (
     <>
       <section className="final-cta" aria-labelledby="final-cta-title">
@@ -39,16 +34,21 @@ function FinalCta({
           <p className="final-cta__lede">
             {lede}
           </p>
-          <button type="button" className="final-cta__btn" onClick={toDetector ? goToDetector : undefined}>
-            {cta}
-          </button>
+          <div className="final-cta__actions">
+            <button type="button" className="final-cta__btn" onClick={goToDetector}>
+              {page === "image" ? "Check your image" : "Check your text"}
+            </button>
+            <button type="button" className="final-cta__btn final-cta__btn--ghost">
+              Start free trial
+            </button>
+          </div>
         </div>
       </section>
 
       <footer className="site-footer">
         <div className="site-footer__inner">
           <div className="site-footer__brand">
-            <img src={logoWhite} alt="integrito" width={148} height={34} />
+            <img src={logoWhite} alt="integrito" width={148} height={30} />
             <p>AI and originality detection, all in one place.</p>
           </div>
           {FOOTER.map(([title, links]) => (

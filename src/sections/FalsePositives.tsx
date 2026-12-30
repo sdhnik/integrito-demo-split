@@ -1,12 +1,23 @@
+import { Fragment } from "react";
 import "./FalsePositives.css";
 
 /**
  * "What about AI detectors' false positives?" — honest numbers from the doc.
  * Visual: one human document, one flagged sentence, verdict stays human.
  */
-const LINES = Array.from({ length: 18 }, (_, i) => i);
-const FLAGGED = 7;
-const WIDTHS = [94, 88, 97, 70, 91, 85, 93, 80, 96, 62, 90, 87, 95, 78, 92, 89, 84, 48];
+const TEXT: [string, boolean][] = [
+  ["The bus to my grandparents' village leaves once a day, at ten past six.", false],
+  ["I spent most of July there, picking apricots and arguing with my cousin about the radio.", false],
+  ["My grandmother does not own a recipe book.", false],
+  ["Traditions play a vital role in preserving cultural identity.", true],
+  ["She measures flour with a chipped blue cup, and when I asked how much sugar goes in, she said \"until it's right\".", false],
+  ["I wrote that down anyway.", false],
+  ["My first jar of jam did not set, so we poured it over pancakes and called it sauce.", false],
+];
+const SHARE = (() => {
+  const n = (list: typeof TEXT) => list.reduce((a, [t]) => a + t.split(/\s+/).length, 0);
+  return Math.round((100 * n(TEXT.filter(([, f]) => f))) / n(TEXT));
+})();
 
 function FalsePositives() {
   return (
@@ -26,7 +37,7 @@ function FalsePositives() {
           </p>
           <p className="section__lede">
             Our AI detector makes this mistake, too. We wrongly flagged 1.04% of
-            sentences out of 2.805 human-authored documents we checked. However,
+            sentences out of 2,805 human-authored documents we checked. However,
             at the document level, this percentage drops to zero, as with our
             sentence-based approach, one flagged line doesn't condemn the whole
             paper.
@@ -42,23 +53,24 @@ function FalsePositives() {
               <dd className="is-accent">0%</dd>
             </div>
           </dl>
-          <p className="false-pos__basis">Based on 2.805 human-authored documents</p>
+          <p className="false-pos__basis">Based on 2,805 human-authored documents</p>
         </div>
 
         <figure className="false-pos__figure">
           <div className="false-pos__doc card" aria-hidden="true">
-            {LINES.map((i) => (
-              <span
-                key={i}
-                className={`false-pos__line${i === FLAGGED ? " is-flagged" : ""}`}
-                style={{ width: `${WIDTHS[i]}%` }}
-              />
-            ))}
+            <p className="false-pos__text">
+              {TEXT.map(([text, flag], i) => (
+                <Fragment key={text}>
+                  {i > 0 && " "}
+                  {flag ? <mark className="mark-ai mark-ai--strong">{text}</mark> : text}
+                </Fragment>
+              ))}
+            </p>
             <div className="false-pos__verdict">
               <p className="false-pos__kicker">AI Detection Result</p>
               <p className="false-pos__class">Likely human-written</p>
               <span className="false-pos__bar">
-                <span style={{ width: "6%" }} />
+                <span style={{ width: `${SHARE}%` }} />
               </span>
               <p className="false-pos__legend">
                 <i />1 sentence highlighted

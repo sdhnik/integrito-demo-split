@@ -32,7 +32,7 @@ function Safety({
   items?: readonly (readonly [string, string])[];
 }) {
   return (
-    <section className="section safety" aria-labelledby="safety-title">
+    <section className="section section--tint safety" aria-labelledby="safety-title">
       <div className="section__container">
         <header className="section__header">
           <h2 id="safety-title" className="section__title">

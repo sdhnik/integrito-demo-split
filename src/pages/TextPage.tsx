@@ -1,10 +1,8 @@
-import ActivityReport from "../sections/ActivityReport";
+import BrandStrip from "../sections/BrandStrip";
 import Comparison from "../sections/Comparison";
-import Convenience from "../sections/Convenience";
 import FalsePositives from "../sections/FalsePositives";
 import Faq from "../sections/Faq";
 import FinalCta from "../sections/FinalCta";
-import Integrations from "../sections/Integrations";
 import Mission from "../sections/Mission";
 import Pricing from "../sections/Pricing";
 import ResultsPreview from "../sections/ResultsPreview";
@@ -14,23 +12,21 @@ import StorytellingStage from "../sections/StorytellingStage";
 import TrustSection from "../sections/TrustSection";
 
 /**
- * AI Text Detector landing. Order follows the copy doc:
- * Stage (Hero, Composer, Brand intro, How it works) → Trust →
- * Results preview → Convenience → Mission → False positives →
- * Integrations → Activity report → Safety → Pricing → Comparison → Reviews → FAQ → Final CTA + footer.
+ * AI Text Detector landing: Stage (Hero, Composer, How it works) → Brand line → Trust + features →
+ * Results preview → Mission → False positives →
+ * Safety → Pricing → Comparison → Reviews → FAQ → Final CTA + footer.
+ * Integrations + Activity report (sections/Integrations.tsx) is on hold until the integrations exist.
  */
 function TextPage() {
   return (
     <>
       <main className="app__main">
         <StorytellingStage />
+        <BrandStrip />
         <TrustSection />
         <ResultsPreview />
-        <Convenience />
         <Mission />
         <FalsePositives />
-        <Integrations />
-        <ActivityReport />
         <Safety />
         <Pricing />
         <Comparison />

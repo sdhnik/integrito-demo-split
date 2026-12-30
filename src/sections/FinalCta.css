@@ -20,9 +20,9 @@
 }
 
 .final-cta__title {
-  max-width: 40rem;
+  max-width: 36rem;
   margin: 0 auto;
-  font-size: clamp(36px, 6vw, 64px);
+  font-size: clamp(36px, 5.4vw, 56px);
   line-height: 1.08;
   font-weight: var(--weight-semibold);
   letter-spacing: -0.035em;
@@ -32,9 +32,10 @@
 .final-cta__lede {
   margin: var(--space-5) auto var(--space-8);
   max-width: 32rem;
+  text-wrap: balance;
   font-size: 18px;
   line-height: 28px;
-  color: var(--color-text-muted);
+  color: var(--color-text-body);
 }
 
 .final-cta__btn {
@@ -53,6 +54,20 @@
   background: var(--color-accent-hover);
 }
 
+.final-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.final-cta__btn--ghost,
+.final-cta__btn--ghost:hover {
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -63,7 +78,7 @@
 
 .site-footer__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
   gap: var(--space-8);
   max-width: calc(var(--content-max) - 2 * var(--shell-pad-x));
   margin-inline: auto;
@@ -134,7 +149,7 @@
 
 @media (max-width: 899px) {
   .site-footer__inner {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .site-footer__brand {
@@ -144,7 +159,8 @@
 
 @media (max-width: 599px) {
   .final-cta {
-    padding-block: var(--space-8);
+    min-height: 40rem;
+    padding-block: var(--space-10);
   }
 
   .final-cta__lede {

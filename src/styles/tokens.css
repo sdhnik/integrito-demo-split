@@ -9,7 +9,7 @@
   --font-sans: "DM Sans", "Liberation Sans", "DejaVu Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", "Liberation Mono", "DejaVu Sans Mono", ui-monospace, monospace;
 
-  --text-meta: 0.75rem; /* 12px — helpers, counters, compact chrome */
+  --text-meta: 0.8125rem; /* 13px — helpers, counters, compact chrome */
   --text-body: 1rem; /* 16px — body + interactive UI */
   --text-title-sm: 1.5rem; /* 24px */
   --text-title-md: 2rem; /* 32px */
@@ -74,11 +74,13 @@
   --color-bg: #f8f8f7;
   --color-bg-elevated: #ffffff;
   --color-surface: #eeede8;
+  --color-tint: #f2f1ed;
   --color-border: #d8d5cc;
   --color-header-bg: #f8f8f7;
   --color-header-border: #e4e4e2;
   --color-text: #1a1a18;
-  --color-text-muted: #696f8c;
+  --color-text-body: #3d3f46;
+  --color-text-muted: #5f6582;
   /* Integrito brand blue (Reference 01 / logo family) — Header-critical */
   --color-brand: #4c5dff;
   --color-accent: #4c5dff;
@@ -115,10 +117,12 @@
   --color-bg: #121311;
   --color-bg-elevated: #1c1d1a;
   --color-surface: #262722;
+  --color-tint: #262722;
   --color-border: #3a3b35;
   --color-header-bg: #121311;
   --color-header-border: #3a3b35;
   --color-text: #f2f1ec;
+  --color-text-body: #d2d0c7;
   --color-text-muted: #a8a69c;
   --color-brand: #7b87ff;
   --color-accent: #7b87ff;

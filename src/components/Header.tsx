@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import logoBlack from "../assets/integrito-logo-black.svg";
-import logoWhite from "../assets/integrito-logo-white.svg";
+import logoBlack from "../assets/integrito-mark-black.svg";
+import logoWhite from "../assets/integrito-mark-white.svg";
 import {
   applyTheme,
   getCurrentTheme,
@@ -8,13 +8,13 @@ import {
   type Theme,
 } from "../theme";
 import { PAGE_HASH, usePage, type PageKind } from "../page";
+import { goToDetector } from "./InlineCta";
 import ThemeSwitcher from "./ThemeSwitcher";
 import "./Header.css";
 
 const NAV_ITEMS: { id: string; label: string; page?: PageKind }[] = [
   { id: "ai-text", label: "AI Text Detector", page: "text" },
   { id: "ai-image", label: "AI Image Detector", page: "image" },
-  { id: "plagiarism", label: "Plagiarism Checker" },
 ];
 
 /**
@@ -26,6 +26,19 @@ function Header() {
   const headerRef = useRef<HTMLElement>(null);
   const [theme, setTheme] = useState<Theme>(() => getPreferredTheme());
   const [menuOpen, setMenuOpen] = useState(false);
+  const [past, setPast] = useState(false);
+  const checkLabel = page === "image" ? "Check your image" : "Check your text";
+
+  /* Phone and tablet: once the check window is out of view, the header button leads back to it */
+  useEffect(() => {
+    const sync = () => {
+      const el = document.querySelector(".workspace-rail");
+      setPast(!!el && el.getBoundingClientRect().bottom < 56);
+    };
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => window.removeEventListener("scroll", sync);
+  }, [page]);
 
   /* Mobile menu: Escape closes, page does not scroll underneath,
      and it closes itself when the viewport grows past the mobile breakpoint. */
@@ -96,7 +109,7 @@ function Header() {
               src={logoSrc}
               alt="integrito"
               width={185}
-              height={42}
+              height={38}
             />
           </a>
 
@@ -128,10 +141,29 @@ function Header() {
           <button type="button" className="site-header__login">
             Log in
           </button>
-          <button type="button" className="site-header__signup">
-            Sign up
+          <button type="button" className={`site-header__signup${past ? " is-past" : ""}`}>
+            Start free trial
           </button>
-          <ThemeSwitcher theme={theme} onChange={changeTheme} />
+          <button type="button" className={`site-header__signup site-header__check${past ? " is-past" : ""}`} onClick={goToDetector}>
+            {checkLabel}
+          </button>
+          <button
+            type="button"
+            className="site-header__theme"
+            aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+            onClick={() => changeTheme(isDark ? "light" : "dark")}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {isDark ? (
+                <>
+                  <circle cx="12" cy="12" r="3.5" />
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                </>
+              ) : (
+                <path d="M20.5 14a9 9 0 0 1-10.5-10.5A9 9 0 1 0 20.5 14Z" />
+              )}
+            </svg>
+          </button>
           <button
             type="button"
             className="site-header__menu-btn"
@@ -168,6 +200,16 @@ function Header() {
             <span>Theme</span>
             <ThemeSwitcher theme={theme} onChange={changeTheme} />
           </div>
+          <button
+            type="button"
+            className="site-header__signup site-header__drawer-check"
+            onClick={() => {
+              setMenuOpen(false);
+              goToDetector();
+            }}
+          >
+            {checkLabel}
+          </button>
           <button type="button" className="site-header__drawer-login">
             Log in
           </button>

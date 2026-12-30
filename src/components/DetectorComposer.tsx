@@ -9,7 +9,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import { createPortal } from "react-dom";
-import { SAMPLE_DETECTION_REPORT } from "../data/sampleDocument";
+import { SAMPLE_DETECTION_REPORT, SAMPLE_DOCUMENT_TEXT } from "../data/sampleDocument";
 import { useDemoExperience } from "../demo/DemoExperienceContext";
 import { useDemoPresence } from "../demo/useDemoPresence";
 import {
@@ -33,6 +33,7 @@ import ComposerExpandBackdrop from "./ComposerExpandBackdrop";
 import DetectorResultView, {
   DetectorResultDocument,
 } from "./DetectorResultView";
+import TextScan from "./TextScan";
 import "./DetectorComposer.css";
 
 const PROCESSING_EXIT_MS = 250;
@@ -72,6 +73,8 @@ function DetectorComposer() {
     hasDetectionService,
   } = useRealDetection();
   const [notice, setNotice] = useState("");
+  /* Detect AI pressed with an empty field: the hint takes the sample line's place. */
+  const [emptyHint, setEmptyHint] = useState(false);
   const [slotHeight, setSlotHeight] = useState<number | null>(null);
   const [expandExiting, setExpandExiting] = useState(false);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -183,6 +186,7 @@ function DetectorComposer() {
   const onNewCheck = () => {
     clearUserDraft();
     setNotice("");
+    setEmptyHint(false);
     resetCheck();
     setEditorFocused(true);
   };
@@ -322,6 +326,7 @@ function DetectorComposer() {
       const value = await navigator.clipboard.readText();
       if (value) {
         setUserDraft(value);
+        setEmptyHint(false);
         const words = countWords(value);
         setNotice(isOverDetectionWordLimit(words) ? overLimitMessage : "");
       } else {
@@ -333,15 +338,23 @@ function DetectorComposer() {
     input.current?.focus();
   };
 
+  const fillSampleText = () => {
+    setUserDraft(SAMPLE_DOCUMENT_TEXT);
+    setNotice("");
+    setEmptyHint(false);
+    input.current?.focus();
+  };
+
   const onDetectClick = () => {
-    if (isDemoPreview) {
+    if (isDemoSample) {
       takeControl();
       input.current?.focus();
       return;
     }
     if (isUserProcessing) return;
     if (!state.userDraft.trim()) {
-      setNotice("Paste some text to get started.");
+      setNotice("");
+      setEmptyHint(true);
       input.current?.focus();
       return;
     }
@@ -360,7 +373,7 @@ function DetectorComposer() {
 
   const statusCopy = overWordLimit
     ? overLimitMessage
-    : notice || "Your words stay in your browser in this preview.";
+    : notice || "Your text stays confidential and is never published.";
 
   /** Active result payload — user mock/real check takes priority over demo fixture. */
   const demoReport = SAMPLE_DETECTION_REPORT;
@@ -657,31 +670,7 @@ function DetectorComposer() {
                       />
                     </div>
                     {showProcessingStatus ? (
-                      <p
-                        id={processingId}
-                        className={`detector-composer__processing${
-                          !isUserProcessing && processingExiting
-                            ? " is-exiting"
-                            : ""
-                        }`}
-                        role="status"
-                        aria-live="polite"
-                        aria-atomic="true"
-                      >
-                        <span className="detector-composer__processing-label">
-                          {isUserProcessing
-                            ? "Simulating analysis"
-                            : "Analyzing sample text"}
-                        </span>
-                        <span
-                          className="detector-composer__dots"
-                          aria-hidden="true"
-                        >
-                          <span className="detector-composer__dot" />
-                          <span className="detector-composer__dot" />
-                          <span className="detector-composer__dot" />
-                        </span>
-                      </p>
+                      <TextScan exiting={!isUserProcessing && processingExiting} />
                     ) : null}
                   </>
                 ) : (
@@ -692,6 +681,7 @@ function DetectorComposer() {
                     placeholder="Paste your text to check for AI…"
                     onChange={(e) => {
                       setUserDraft(e.target.value);
+                      setEmptyHint(false);
                       if (notice) setNotice("");
                     }}
                     onFocus={() => {
@@ -723,6 +713,30 @@ function DetectorComposer() {
                 )}
               </div>
             </div>
+            {!showDocumentSurface && !hasUserDraft && !isUserError ? (
+              emptyHint ? (
+                <p className="detector-composer__hint" role="alert">
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7.5" />
+                    <path d="M10 9.2v4.3M10 6.4v.1" />
+                  </svg>
+                  <span>
+                    Paste some text to get started, or{" "}
+                    <button type="button" onClick={fillSampleText}>
+                      try a sample text
+                    </button>
+                    .
+                  </span>
+                </p>
+              ) : (
+                <p className="detector-composer__sample">
+                  No text at hand?{" "}
+                  <button type="button" onClick={fillSampleText}>
+                    Try a sample text
+                  </button>
+                </p>
+              )
+            ) : null}
             <div className="detector-composer__toolbar">
               <div className="detector-composer__tools">
                 {/*
@@ -743,35 +757,52 @@ function DetectorComposer() {
                     Paste text
                   </button>
                 )}
-                <span
-                  className={`detector-composer__count${
-                    !(isUserResult || isUserError) ? " has-divider" : ""
-                  }${
-                    overWordLimit && !isUserCheckSurface ? " is-over-limit" : ""
-                  }`}
-                  aria-label={`${wordCount.toLocaleString()} of ${detectionLimitLabel} words, ${formatPageEstimate(pageEstimate)}`}
-                >
-                  <span className="detector-composer__count-words">
-                    {wordCount.toLocaleString()} /{" "}
-                    <span className="detector-composer__limit">
-                      {detectionLimitLabel}
-                    </span>
-                    <span className="detector-composer__count-label">
-                      {" "}
-                      words
-                    </span>
-                  </span>
-                  <span className="detector-composer__sep" aria-hidden="true">
-                    {" "}
-                    ·{" "}
-                  </span>
+                {showProcessingStatus && (isUserProcessing || !processingExiting) ? (
                   <span
-                    className="detector-composer__pages"
-                    title={PAGE_ESTIMATE_HINT}
+                    id={processingId}
+                    className="detector-composer__count has-divider detector-composer__status"
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
                   >
-                    {formatPageEstimate(pageEstimate)}
+                    {isUserProcessing ? "Simulating analysis" : "Analyzing sample text"}
+                    <span className="detector-composer__dots" aria-hidden="true">
+                      <span className="detector-composer__dot" />
+                      <span className="detector-composer__dot" />
+                      <span className="detector-composer__dot" />
+                    </span>
                   </span>
-                </span>
+                ) : (
+                  <span
+                    className={`detector-composer__count${
+                      !(isUserResult || isUserError) ? " has-divider" : ""
+                    }${
+                      overWordLimit && !isUserCheckSurface ? " is-over-limit" : ""
+                    }`}
+                    aria-label={`${wordCount.toLocaleString()} of ${detectionLimitLabel} words, ${formatPageEstimate(pageEstimate)}`}
+                  >
+                    <span className="detector-composer__count-words">
+                      {wordCount.toLocaleString()} /{" "}
+                      <span className="detector-composer__limit">
+                        {detectionLimitLabel}
+                      </span>
+                      <span className="detector-composer__count-label">
+                        {" "}
+                        words
+                      </span>
+                    </span>
+                    <span className="detector-composer__sep" aria-hidden="true">
+                      {" "}
+                      ·{" "}
+                    </span>
+                    <span
+                      className="detector-composer__pages"
+                      title={PAGE_ESTIMATE_HINT}
+                    >
+                      {formatPageEstimate(pageEstimate)}
+                    </span>
+                  </span>
+                )}
                 <span id={pageEstimateId} className="sr-only">
                   {PAGE_ESTIMATE_HINT}
                 </span>
@@ -797,17 +828,14 @@ function DetectorComposer() {
                   className="detector-composer__detect"
                   onClick={onNewCheck}
                 >
-                  New check <span aria-hidden="true">↗</span>
+                  New check
                 </button>
               ) : (
                 <button
                   type="submit"
                   className="detector-composer__detect"
                   disabled={
-                    isUserProcessing ||
-                    overWordLimit ||
-                    (showDemoChrome && !isUserCheckSurface) ||
-                    (!isUserError && !state.userDraft.trim())
+                    isUserProcessing || overWordLimit
                   }
                   title={
                     isUserProcessing
@@ -825,8 +853,7 @@ function DetectorComposer() {
                     ? "Retry"
                     : isUserProcessing
                       ? "Analyzing..."
-                      : "Detect AI"}{" "}
-                  <span aria-hidden="true">↗</span>
+                      : "Detect AI"}
                 </button>
               )}
             </div>

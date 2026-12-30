@@ -1,5 +1,5 @@
 import { useState } from "react";
-import InlineCta from "../components/InlineCta";
+import InlineCta, { goToDetector } from "../components/InlineCta";
 import "./Pricing.css";
 
 /** "Pricing plans" — SAMPLE prices to show the layout; replace with real plans. */
@@ -11,6 +11,8 @@ type Plan = {
   features: string[];
   cta: string;
   featured?: boolean;
+  /** Free plan: the button leads to the check window, no sign-up */
+  toDetector?: boolean;
 };
 
 const PLANS: Plan[] = [
@@ -20,14 +22,15 @@ const PLANS: Plan[] = [
     yearly: 0,
     blurb: "Try the detector on a few texts.",
     features: ["3 AI checks per month", "Up to 1,000 words per check", "Sentence highlights", "English and Spanish"],
-    cta: "Start for free",
+    cta: "Check your text",
+    toDetector: true,
   },
   {
     name: "Pro",
     monthly: 14,
     yearly: 10,
     blurb: "For students, writers and editors.",
-    features: ["Unlimited AI checks", "Up to 25,000 words per check", "Plagiarism check in the same report", "PDF reports", "Browser extension & Google Docs add-on"],
+    features: ["Unlimited AI checks", "Up to 25,000 words per check", "Plagiarism check in the same report", "PDF reports"],
     cta: "Start free trial",
     featured: true,
   },
@@ -36,8 +39,8 @@ const PLANS: Plan[] = [
     monthly: 39,
     yearly: 29,
     blurb: "For schools, newsrooms and agencies.",
-    features: ["Everything in Pro", "5 seats included", "LMS integrations", "Activity reports", "API access"],
-    cta: "Contact sales",
+    features: ["Everything in Pro", "5 seats included"],
+    cta: "Start free trial",
   },
 ];
 
@@ -76,7 +79,7 @@ function Pricing({ plans = PLANS }: { plans?: Plan[] }) {
                     {price === 0 ? "forever" : yearly ? "/ month, billed yearly" : "/ month"}
                   </span>
                 </p>
-                <button type="button" className="pricing__cta">{p.cta}</button>
+                <button type="button" className="pricing__cta" onClick={p.toDetector ? goToDetector : undefined}>{p.cta}</button>
                 <ul className="pricing__features">
                   {p.features.map((f) => (
                     <li key={f}>{f}</li>
@@ -89,7 +92,6 @@ function Pricing({ plans = PLANS }: { plans?: Plan[] }) {
         <InlineCta
           title="Not sure which plan fits?"
           text="Run a free check first. No sign-up needed."
-          label="Try it free"
         />
       </div>
     </section>

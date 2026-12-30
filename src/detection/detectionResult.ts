@@ -37,7 +37,7 @@ export type DetectionResultData = {
 
 export const HIGHLY_LIKELY_LEGEND: DetectionResultLegendItem = {
   category: "highly-likely",
-  label: "Highly likely",
+  label: "Likely AI-generated sentences",
 };
 
 /** Clamp a score into the displayable 0–100 range. */
@@ -49,12 +49,24 @@ export function clampDetectionScore(score: number): number {
 /** Score display synced to shared reveal progress — exact final at completion. */
 export function formatRevealScore(finalScore: number, progress: number): string {
   const score = clampDetectionScore(finalScore);
-  if (progress >= 1) return score.toFixed(2);
-  return (score * Math.min(1, Math.max(0, progress))).toFixed(2);
+  if (progress >= 1) return score.toFixed(0);
+  return (score * Math.min(1, Math.max(0, progress))).toFixed(0);
 }
 
 export function revealScoreValue(finalScore: number, progress: number): number {
   const score = clampDetectionScore(finalScore);
   if (progress >= 1) return score;
   return score * Math.min(1, Math.max(0, progress));
+}
+
+/** Score = share of words inside highlighted sentences, so number and marks always agree. */
+export function highlightedShare(
+  text: string,
+  highlights: readonly { start: number; end: number }[],
+): number {
+  const count = (t: string) => t.split(/\s+/).filter(Boolean).length;
+  const total = count(text);
+  if (!total) return 0;
+  const marked = highlights.reduce((n, h) => n + count(text.slice(h.start, h.end)), 0);
+  return clampDetectionScore(Math.round((100 * marked) / total));
 }

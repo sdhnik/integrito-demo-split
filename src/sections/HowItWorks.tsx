@@ -1,4 +1,5 @@
 import HowItWorksStep from "../components/HowItWorksStep";
+import { TextShot } from "../components/StepShot";
 import "./HowItWorks.css";
 
 /**
@@ -19,6 +20,7 @@ function HowItWorks() {
         heading="Insert your text"
         headingId="how-it-works-step-1"
         description="Paste the content for AI detection into the check window or add your file. You can submit various formats in your account cabinet or right on the website."
+        shot={<TextShot step={1} />}
       />
     </div>
   );
@@ -32,6 +34,7 @@ export function HowItWorksStep2() {
         heading="Get the report"
         headingId="how-it-works-step-2"
         description="See the parts the AI checker highlighted as likely machine-generated. Sentence-level analysis provides you with evidence instead of an abstract full-document score. Now you can actually make a decision instead of blindly trusting the tool's verdict."
+        shot={<TextShot step={2} />}
       />
     </div>
   );
@@ -45,6 +48,7 @@ export function HowItWorksStep3() {
         heading="Make your judgment"
         headingId="how-it-works-step-3"
         description="Decide on content authenticity based on AI detection results. A thesis paper would require a different approach than a blog post and shouldn't be measured by the same bar. We provide you with data, and you decide what is original."
+        shot={<TextShot step={3} />}
       />
     </div>
   );

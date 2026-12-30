@@ -14,6 +14,16 @@ type Props = {
   className?: string;
 };
 
+export function HeatLegend({ blobs }: { blobs: HeatBlob[] }) {
+  if (!blobs.length) return <span className="heat-legend">No areas flagged</span>;
+  return (
+    <span className="heat-legend">
+      <span className="heat-swatch" aria-hidden="true" />
+      AI traces on the heatmap
+    </span>
+  );
+}
+
 /**
  * Image + AI heatmap overlay (soft blobs where AI traces were found).
  * The overlay stretches over the image box; blob coordinates are in % of it.

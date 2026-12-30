@@ -61,21 +61,16 @@
 .false-pos__doc {
   display: grid;
   gap: 11px;
-  max-width: 24rem;
+  max-width: 27rem;
   margin-inline: auto;
   padding: var(--space-6);
   box-shadow: 0 16px 40px -24px rgb(26 26 24 / 0.3);
 }
 
-.false-pos__line {
-  display: block;
-  height: 8px;
-  border-radius: 4px;
-  background: var(--color-surface);
-}
-
-.false-pos__line.is-flagged {
-  background: var(--hl-ai-strong);
+.false-pos__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 26px;
 }
 
 .false-pos__verdict {
@@ -162,8 +157,9 @@
   --color-surface: #eeede8;
   --color-border: #d8d5cc;
   --color-text: #1a1a18;
-  --color-text-muted: #696f8c;
+  --color-text-muted: #5f6582;
   --color-brand: #4c5dff;
+  --hl-ink: #1a1a18;
   --hl-ai: #e8dff8;
   --hl-ai-strong: #d4c3f3;
   color: var(--color-text);
@@ -192,10 +188,6 @@
 @media (max-width: 1023px) {
   .false-pos__figure {
     padding: var(--space-6);
-  }
-
-  .false-pos__line:nth-of-type(n + 11) {
-    display: none;
   }
 }
 

@@ -10,15 +10,15 @@
   --hl-ai-strong: #d4c3f3;
   --hl-match: #fde4c4;
   --hl-ink: #1a1a18;
-  --placeholder-ink: #9a9a92;
+  --placeholder-ink: #73736b;
 }
 
 [data-theme="dark"] {
-  --hl-ai: #3a2f52;
-  --hl-ai-strong: #52407a;
+  --hl-ai: #4b3c70;
+  --hl-ai-strong: #6c54a6;
   --hl-match: #4d3b1c;
   --hl-ink: #f2f1ec;
-  --placeholder-ink: #6f6e66;
+  --placeholder-ink: #96958b;
 }
 
 .section {
@@ -61,7 +61,7 @@
   font-size: var(--text-body);
   letter-spacing: -0.01em;
   line-height: var(--leading-editorial);
-  color: var(--color-text-muted);
+  color: var(--color-text-body);
 }
 
 /* Small marker for content that still needs real data from the team */
@@ -121,7 +121,7 @@
 
 @media (min-width: 1200px) {
   .section__container {
-    padding-block: 7.5rem;
+    padding-block: 5.5rem;
   }
 
   .section__title {
@@ -143,14 +143,9 @@
 
 /* Tablet + phone: no rule under section titles — spacing alone separates title from content */
 @media (max-width: 1199px) {
-  .how-it-works__header,
-  .trust-section__header {
+.how-it-works__header {
     border-block-end: 0;
     padding-block-end: 0;
-  }
-
-  .trust-section__list .trust-section__row:first-child {
-    padding-block-start: var(--space-6);
   }
 
   .convenience__list {
@@ -175,4 +170,14 @@
 
 :root[data-theme="dark"] .section--band {
   --color-bg: #050505;
+}
+
+/* Tinted section: alternates the page ground */
+.section--tint {
+  background-color: var(--color-tint);
+  border-top-color: transparent;
+}
+
+.section--tint + .section {
+  border-top-color: transparent;
 }

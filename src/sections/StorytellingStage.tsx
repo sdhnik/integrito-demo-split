@@ -7,7 +7,6 @@ import {
   DemoExperienceProvider,
   useDemoExperience,
 } from "../demo/DemoExperienceContext";
-import BrandIntro from "./BrandIntro";
 import Hero from "./Hero";
 import HowItWorks, {
   HowItWorksStep2,
@@ -16,12 +15,12 @@ import HowItWorks, {
 import "./StorytellingStage.css";
 
 /**
- * EditorialRail: Brand Intro → How It Works Steps 1–3.
+ * EditorialRail: How It Works Steps 1–3.
  *
  * DOM order (single Composer):
  *   1. Hero
  *   2. WorkspaceRail → DetectorComposer
- *   3. EditorialRail → BrandIntro → HowItWorks 01–03
+ *   3. EditorialRail → HowItWorks 01–03
  *
  * Sticky boundary = StorytellingStage.
  * Step 6.1 — scroll-driven demo text-preview via DemoExperienceProvider.
@@ -42,12 +41,6 @@ function EditorialRail() {
 
   return (
     <div className="editorial-rail" aria-label="Editorial sections">
-      <section
-        className="editorial-section"
-        aria-labelledby="brand-intro-heading"
-      >
-        <BrandIntro />
-      </section>
       <section
         ref={step1Ref as React.RefObject<HTMLElement>}
         className="editorial-section"

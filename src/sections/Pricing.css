@@ -46,7 +46,7 @@
 
 .pricing__save {
   padding: 1px 8px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--color-brand);
   background: color-mix(in srgb, var(--color-brand) 12%, transparent);
   border-radius: 999px;
@@ -79,7 +79,7 @@
   top: var(--space-6);
   right: var(--space-6);
   padding: 2px 10px;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 20px;
   font-weight: var(--weight-semibold);
   color: var(--color-accent-contrast);

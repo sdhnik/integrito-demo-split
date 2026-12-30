@@ -14,12 +14,11 @@ const SESSIONS = [
 
 function ActivityReport() {
   return (
-    <section className="activity" aria-labelledby="activity-title">
-      <div className="activity__container">
+    <div className="activity">
         <div className="activity__copy">
-          <h2 id="activity-title" className="activity__title">
+          <h3 className="activity__title">
             Prove your content's authorship
-          </h2>
+          </h3>
           <p className="activity__lede">
             Download our extension & use an activity report to demonstrate your
             writing process and prove honest work!
@@ -45,8 +44,7 @@ function ActivityReport() {
           </div>
           <figcaption className="placeholder-note">Illustration</figcaption>
         </figure>
-      </div>
-    </section>
+    </div>
   );
 }
 

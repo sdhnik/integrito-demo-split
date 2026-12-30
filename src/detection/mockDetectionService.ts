@@ -5,10 +5,11 @@
 
 import {
   HIGHLY_LIKELY_LEGEND,
-  clampDetectionScore,
+  highlightedShare,
   type DetectionHighlightRange,
   type DetectionResultData,
 } from "./detectionResult";
+import { SAMPLE_DETECTION_REPORT, SAMPLE_DOCUMENT_TEXT } from "../data/sampleDocument";
 import type { DetectionService } from "./detectionService";
 
 export const MOCK_DETECTION_DELAY_MS = 1500;
@@ -102,13 +103,17 @@ function pickHighlights(
 
 /** Pure deterministic result — same input ⇒ same output. */
 export function generateMockDetectionResult(text: string): DetectionResultData {
-  const seed = hashText(text);
-  const score = clampDetectionScore(5 + (seed % 9000) / 100);
+  if (text.trim() === SAMPLE_DOCUMENT_TEXT) {
+    const { score, classification, highlights, legend } = SAMPLE_DETECTION_REPORT;
+    return { text, score, classification, highlights, legend };
+  }
+  const highlights = pickHighlights(text, hashText(text));
+  const score = highlightedShare(text, highlights);
   return {
     text,
-    score: Number(score.toFixed(2)),
+    score,
     classification: classificationForScore(score),
-    highlights: pickHighlights(text, seed),
+    highlights,
     legend: [HIGHLY_LIKELY_LEGEND],
   };
 }
