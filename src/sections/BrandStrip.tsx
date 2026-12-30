@@ -52,7 +52,7 @@ function BrandStrip() {
                     <h3>{t.name}</h3>
                     <p>{t.body}</p>
                   </div>
-                  <span className="brand-strip__soon">Soon</span>
+                  <span className="soon-label">Soon</span>
                 </div>
               )}
             </li>

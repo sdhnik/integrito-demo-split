@@ -9,6 +9,8 @@ type Plan = {
   yearly: number;
   blurb: string;
   features: string[];
+  /** The feature from the list that is not available yet */
+  soon?: string;
   cta: string;
   featured?: boolean;
   /** Free plan: the button leads to the check window, no sign-up */
@@ -31,6 +33,7 @@ const PLANS: Plan[] = [
     yearly: 10,
     blurb: "For students, writers and editors.",
     features: ["Unlimited AI checks", "Up to 25,000 words per check", "Plagiarism check in the same report", "PDF reports"],
+    soon: "Plagiarism check in the same report",
     cta: "Start free trial",
     featured: true,
   },
@@ -82,7 +85,12 @@ function Pricing({ plans = PLANS }: { plans?: Plan[] }) {
                 <button type="button" className="pricing__cta" onClick={p.toDetector ? goToDetector : undefined}>{p.cta}</button>
                 <ul className="pricing__features">
                   {p.features.map((f) => (
-                    <li key={f}>{f}</li>
+                    <li key={f}>
+                      <span>
+                        {f}
+                        {p.soon === f && <> <span className="soon-label soon-label--small">Soon</span></>}
+                      </span>
+                    </li>
                   ))}
                 </ul>
               </li>

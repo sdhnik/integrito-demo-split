@@ -8,10 +8,10 @@ import "./Comparison.css";
  */
 const FEATURES = ["AI text", "AI image", "Plagiarism"] as const;
 
-type Row = { name: string; wrong: ReactNode; has: [boolean, boolean, boolean]; us?: boolean };
+type Row = { name: string; wrong: ReactNode; has: [boolean, boolean, boolean | "soon"]; us?: boolean };
 
 const ROWS: Row[] = [
-  { name: "Integrito", us: true, wrong: <><span><b>0%</b> documents</span> <span><b>1.04%</b> sentences</span></>, has: [true, true, true] },
+  { name: "Integrito", us: true, wrong: <><span><b>0%</b> documents</span> <span><b>1.04%</b> sentences</span></>, has: [true, true, "soon"] },
   { name: "Pangram", wrong: "~0.004%", has: [true, true, false] },
   { name: "Originality.ai", wrong: "0.5% / 1.5%", has: [true, false, true] },
   { name: "GPTZero", wrong: "<1%", has: [true, false, true] },
@@ -35,8 +35,10 @@ const STRENGTHS = {
   ],
 } as const;
 
-const Check = ({ on }: { on: boolean }) =>
-  on ? (
+const Check = ({ on }: { on: boolean | "soon" }) =>
+  on === "soon" ? (
+    <span className="soon-label soon-label--small">Soon</span>
+  ) : on ? (
     <svg className="comparison__tick" viewBox="0 0 24 24" role="img" aria-label="Yes">
       <path d="M5 12.5l4.5 4.5L19 7.5" />
     </svg>

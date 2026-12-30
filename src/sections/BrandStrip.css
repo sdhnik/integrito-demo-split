@@ -63,17 +63,6 @@
   color: var(--color-text);
 }
 
-.brand-strip__soon {
-  padding: 4px 12px;
-  font-size: 14px;
-  font-weight: var(--weight-semibold);
-  line-height: 20px;
-  color: var(--color-text-muted);
-  background: var(--color-bg-elevated);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: 999px;
-}
-
 /* Same arrow button as in Reviews */
 .brand-strip__arrow {
   display: grid;
