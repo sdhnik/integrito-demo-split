@@ -91,3 +91,7 @@
 .image-problem__stats {
   align-items: end;
 }
+
+.image-problem__item--text {
+  padding: var(--space-5);
+}

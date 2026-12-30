@@ -11,9 +11,9 @@ export function goToDetector() {
   }, 600);
 }
 
-function InlineCta({ title, text }: { title: string; text?: string }) {
+function InlineCta({ title, text, label: ownLabel }: { title: string; text?: string; label?: string }) {
   const page = usePage();
-  const label = page === "image" ? "Check your image" : "Check your text";
+  const label = ownLabel ?? (page === "image" ? "Check your image" : "Check your text");
   return (
     <div className="inline-cta">
       <div className="inline-cta__copy">

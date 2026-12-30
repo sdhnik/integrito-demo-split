@@ -1,5 +1,6 @@
 import logoWhite from "../assets/integrito-mark-white.svg";
 import { goToDetector } from "../components/InlineCta";
+import { ORIGINAL_COPY } from "../copy";
 import SpiralBackground from "../components/SpiralBackground";
 import { PAGE_HASH, usePage } from "../page";
 import "./FinalCta.css";
@@ -36,7 +37,7 @@ function FinalCta({
           </p>
           <div className="final-cta__actions">
             <button type="button" className="final-cta__btn" onClick={goToDetector}>
-              {page === "image" ? "Check your image" : "Check your text"}
+              {page === "image" ? (ORIGINAL_COPY ? "Check an image" : "Check your image") : "Check your text"}
             </button>
             <button type="button" className="final-cta__btn final-cta__btn--ghost">
               Start for free

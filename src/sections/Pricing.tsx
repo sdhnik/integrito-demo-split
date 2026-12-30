@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ORIGINAL_COPY } from "../copy";
 import { formatNumber, WORDS_PER_CREDIT } from "../utils/textMetrics";
 import InlineCta from "../components/InlineCta";
 import "./Pricing.css";
@@ -113,7 +114,8 @@ function Pricing({ kind = "text" }: { kind?: Kind }) {
         </p>
         <InlineCta
           title="Not sure which plan fits?"
-          text="Run a free check first. You get 10 credits without sign-up."
+          text={ORIGINAL_COPY ? "Run a free check first. No sign-up needed." : "Run a free check first. You get 10 credits without sign-up."}
+          label={ORIGINAL_COPY ? "Try it free" : undefined}
         />
       </div>
     </section>

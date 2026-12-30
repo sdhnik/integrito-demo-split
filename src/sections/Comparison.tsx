@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { ORIGINAL_COPY } from "../copy";
+import ComparisonFull from "./ComparisonFull";
 import "./Comparison.css";
 
 /**
@@ -45,6 +47,7 @@ const Check = ({ on }: { on: boolean }) =>
   );
 
 function Comparison({ kind = "text" }: { kind?: "text" | "image" }) {
+  if (ORIGINAL_COPY) return <ComparisonFull />;
   return (
     <section className="section comparison" aria-labelledby="comparison-title">
       <div className="section__container comparison__grid">

@@ -13,6 +13,7 @@ import {
 } from "../image/imageSamples";
 import type { DemoStep } from "../demo/demoExperience";
 import HeatmapImage, { HeatLegend } from "./HeatmapImage";
+import { ORIGINAL_COPY } from "../copy";
 import "./DetectorComposer.css";
 import "./ImageComposer.css";
 
@@ -203,8 +204,12 @@ function ImageComposer({ demoStep = null }: { demoStep?: DemoStep }) {
         : view === "error"
           ? "Nothing was uploaded."
           : view === "ready"
-            ? "Your image stays confidential and is never published."
-            : "Your images stay confidential and are never published.";
+            ? ORIGINAL_COPY
+              ? "Your image stays in your browser in this preview."
+              : "Your image stays confidential and is never published."
+            : ORIGINAL_COPY
+              ? "Your images stay in your browser in this preview."
+              : "Your images stay confidential and are never published.";
 
   return (
     <section

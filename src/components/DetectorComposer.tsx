@@ -35,6 +35,7 @@ import DetectorResultView, {
   DetectorResultDocument,
 } from "./DetectorResultView";
 import TextScan from "./TextScan";
+import { ORIGINAL_COPY } from "../copy";
 import "./DetectorComposer.css";
 
 const PROCESSING_EXIT_MS = 250;
@@ -374,7 +375,7 @@ function DetectorComposer() {
 
   const statusCopy = overWordLimit
     ? overLimitMessage
-    : notice || "Your text stays confidential and is never published.";
+    : notice || (ORIGINAL_COPY ? "Your words stay in your browser in this preview." : "Your text stays confidential and is never published.");
 
   /** Active result payload — user mock/real check takes priority over demo fixture. */
   const demoReport = SAMPLE_DETECTION_REPORT;

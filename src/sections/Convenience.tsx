@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { ORIGINAL_COPY } from "../copy";
 import "./Convenience.css";
 
 /**
@@ -29,6 +30,28 @@ function VisualScan() {
         <span className="conv-vis__btn">Download PDF</span>
       </div>
     </div>
+  );
+}
+
+const MODELS = [
+  ["OpenAI", "GPT models"],
+  ["Google", "Gemini"],
+  ["Anthropic", "Claude"],
+  ["xAI", "Grok"],
+];
+
+function VisualModels() {
+  return (
+    <ul className="conv-vis conv-vis--models">
+      {MODELS.map(([vendor, model]) => (
+        <li key={vendor}>
+          <span className="conv-vis__dot" aria-hidden="true" />
+          <span className="conv-vis__model">{model}</span>
+          <span className="conv-vis__vendor">{vendor}</span>
+          <span className="conv-vis__check" aria-label="Detected">✓</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -95,12 +118,20 @@ function VisualLanguages() {
 
 export type ConvenienceFeature = { title: string; body: string; visual: ReactNode };
 
+/** Part of the original wording; the short version covers it in the trust cards. See copy.ts */
+const MULTI_MODEL: ConvenienceFeature = {
+  title: "Multi-model detection",
+  body: "Not only a ChatGPT detector! Our tool is trained and tested to recognize the most recent models by Google, Anthropic, OpenAI, and xAI, making it efficient regardless of whether you need a GPT detector, Gemini, or Claude Sonnet detection.",
+  visual: <VisualModels />,
+};
+
 export const TEXT_FEATURES: ConvenienceFeature[] = [
   {
     title: "Real-time AI scanning",
     body: "Highlighted sentences with potential AI traces, a probability score you interpret according to your task, all in one report you can download and share as a PDF.",
     visual: <VisualScan />,
   },
+  ...(ORIGINAL_COPY ? [MULTI_MODEL] : []),
   {
     title: "Similarity Checker integration",
     body: "Content authenticity goes beyond AI detection. Text of human authorship but copied without crediting the source entails the same repercussions as AI cheating. Check for content origin in one click and get matching text flagged in the same report as AI writing detector results to make your workflow safe and efficient.",

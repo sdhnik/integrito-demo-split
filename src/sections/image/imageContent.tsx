@@ -2,6 +2,7 @@ import idImg from "../../assets/samples/id.jpg";
 import invoiceImg from "../../assets/samples/invoice.jpg";
 import postImg from "../../assets/samples/post.jpg";
 import profileImg from "../../assets/samples/profile.jpg";
+import { ORIGINAL_COPY } from "../../copy";
 import HeatmapImage from "../../components/HeatmapImage";
 import { IMAGE_SAMPLES, type HeatBlob } from "../../image/imageSamples";
 import type { ConvenienceFeature } from "../Convenience";
@@ -14,7 +15,7 @@ import type { TrustPoint } from "../TrustSection";
  */
 const [rental, phone, artwork] = IMAGE_SAMPLES;
 
-export const IMAGE_TRUST_POINTS: TrustPoint[] = [
+const TRUST_SHORT: TrustPoint[] = [
   {
     value: "96%",
     title: "accuracy",
@@ -33,6 +34,27 @@ export const IMAGE_TRUST_POINTS: TrustPoint[] = [
     body: "Instead of a bare number, you see which areas raised the flag. You choose whether to trust the image.",
   },
 ];
+
+/** Wording before the design review, see copy.ts */
+const TRUST_ORIGINAL: TrustPoint[] = [
+  {
+    value: "96%",
+    title: "accuracy",
+    body: "The confidence you need to make decisions. AI Image Detector catches AI patterns at the pixel level, beyond watermarking and obvious AI traits, and spots signs not visible to the naked eye.",
+  },
+  {
+    icon: <><rect x="3" y="4.5" width="18" height="15" rx="2" /><circle cx="14.5" cy="11" r="3.2" /><circle cx="14.5" cy="11" r="0.6" /><path d="M3 16l4.5-4.5 3 3" /></>,
+    title: "Evident result",
+    body: "Heatmap analysis highlights AI manipulations right on the picture. Instead of a bare number, you see which areas raised the flag. We provide evidence; you choose whether to trust the image.",
+  },
+  {
+    icon: <><path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5z" /><path d="M4 20L20 4" /></>,
+    title: "No watermarks or metadata needed",
+    body: "AI Image Checker goes beyond watermarks and metadata, analyzing the picture on the pixel level and providing an accurate result even when AI watermarks were removed or never added.",
+  },
+];
+
+export const IMAGE_TRUST_POINTS = ORIGINAL_COPY ? TRUST_ORIGINAL : TRUST_SHORT;
 
 /* ——— Convenience visuals ——— */
 

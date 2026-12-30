@@ -1,6 +1,7 @@
 import idImg from "../../assets/samples/id.jpg";
 import postImg from "../../assets/samples/post.jpg";
 import rentalImg from "../../assets/samples/rental.jpg";
+import { ORIGINAL_COPY } from "../../copy";
 import "../FalsePositives.css";
 import "./ImageProblem.css";
 
@@ -15,6 +16,13 @@ const RISKS = [
   ["ID fraud", "Fake documents help bypass Know Your Customer checks and get access to bank accounts, crypto exchanges, and other regulated platforms.", idImg, "Sample identity card photo"],
   ["AI scams in travel and marketplaces", "A used phone in better condition than in reality. An apartment that looks luxurious only in photos. A view that doesn't exist at all.", rentalImg, "Sample rental listing photo of a terrace with a sea view"],
   ["Fake news and opinion manipulation", "Any image can be skilfully fabricated. Learn what is true in one click to stay informed without becoming a victim of fake news.", postImg, "Sample news illustration"],
+] as const;
+
+/** Spelled out in the original wording, one line in the short one. See copy.ts */
+const MORE_RISKS = [
+  ["Catfishing and identity theft", "AI images make it easy to create a fake identity on dating apps and social media, build phony emotional connections, and scam people into sending money."],
+  ["Copyright infringement", "AI can replicate artpieces subject to copyright, hurting human creators and complicating authorship protection."],
+  ["Market manipulation", "A single fabricated news flash can move the stock market and crypto exchanges. Before anyone fact-checks, the damage is done."],
 ] as const;
 
 function ImageProblem() {
@@ -49,10 +57,20 @@ function ImageProblem() {
               <p className="image-problem__body">{body}</p>
             </li>
           ))}
+          {ORIGINAL_COPY
+            ? MORE_RISKS.map(([title, body]) => (
+                <li key={title} className="image-problem__item image-problem__item--text">
+                  <h3 className="image-problem__title">{title}</h3>
+                  <p className="image-problem__body">{body}</p>
+                </li>
+              ))
+            : null}
         </ul>
-        <p className="image-problem__more">
-          Also on the list: catfishing and identity theft, copyright infringement, and market manipulation.
-        </p>
+        {ORIGINAL_COPY ? null : (
+          <p className="image-problem__more">
+            Also on the list: catfishing and identity theft, copyright infringement, and market manipulation.
+          </p>
+        )}
       </div>
     </section>
   );
