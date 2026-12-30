@@ -56,14 +56,22 @@
   max-width: 27rem;
 }
 
-.auth__title {
-  font-size: 36px;
-  line-height: 44px;
+/* Three short lines: as big as the landing's first screen, still clear of the spiral */
+.auth__pitch .auth__title {
+  font-size: 44px;
+  line-height: 52px;
   text-wrap: balance;
 }
 
+@media (min-width: 1200px) {
+  .auth__pitch .auth__title {
+    font-size: 56px;
+    line-height: 62px;
+  }
+}
+
 .auth__lede {
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
   font-size: 18px;
   line-height: 28px;
   color: var(--color-text-body);
