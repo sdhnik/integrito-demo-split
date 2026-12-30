@@ -1,4 +1,9 @@
 /* Log in, Sign up and payment. Without a plan: the first screen of the landings, with the form where the check window is */
+/* The landings always scroll. Keep the scrollbar here too, so nothing jumps sideways between pages */
+html:has(.auth) {
+  overflow-y: scroll;
+}
+
 .auth {
   --auth-error: #b3302f;
   position: relative;
