@@ -1,4 +1,4 @@
-import { WORDS_PER_CREDIT } from "../utils/textMetrics";
+import { formatNumber, WORDS_PER_CREDIT } from "../utils/textMetrics";
 
 export type Kind = "text" | "image";
 export type PaidPlanId = "starter" | "pro";
@@ -54,9 +54,17 @@ export const PLANS: Plan[] = [
   },
 ];
 
+/** What paying for a year at once saves against twelve monthly payments, in whole dollars. */
+export const yearlySaving = ({ monthly, billed = 0 }: Plan) => Math.round(monthly * 12 - billed);
+
 /** The most a plan covers if all credits go to one type of check. */
 export const planMax = ({ credits }: Plan) => ({
   aiWords: credits * WORDS_PER_CREDIT,
   similarityWords: Math.floor(credits / 2) * WORDS_PER_CREDIT,
   images: Math.floor(credits / 3),
 });
+
+/** Credits mean nothing to a newcomer, so the free plan is also put in words of text. */
+const FREE = PLANS[0];
+export const FREE_CREDITS = FREE.credits;
+export const FREE_COVERS = `up to ${formatNumber(planMax(FREE).aiWords)} words of AI text`;

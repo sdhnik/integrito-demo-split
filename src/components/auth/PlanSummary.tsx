@@ -1,4 +1,5 @@
-import { PLANS, planMax, type PaidPlanId } from "../../data/plans";
+import { useId, useState } from "react";
+import { PLANS, planMax, yearlySaving, type PaidPlanId } from "../../data/plans";
 import type { PlanChoice } from "../../page";
 import { formatNumber } from "../../utils/textMetrics";
 import { planTerms } from "./planTerms";
@@ -24,6 +25,9 @@ const ICONS = {
 function PlanSummary({ choice, onChange }: { choice: PlanChoice; onChange?: (choice: PlanChoice) => void }) {
   const { plan, perMonth, due, billing, renews } = planTerms(choice);
   const max = planMax(plan);
+  /* Phones and tablets: the choice folds into one line, so the form stays close */
+  const [open, setOpen] = useState(false);
+  const bodyId = useId();
   const covers = [
     [ICONS.text, formatNumber(max.aiWords), "words of AI text"],
     [ICONS.similarity, formatNumber(max.similarityWords), "words of similarity"],
@@ -31,60 +35,69 @@ function PlanSummary({ choice, onChange }: { choice: PlanChoice; onChange?: (cho
   ] as const;
 
   return (
-    <section className="auth-plan" aria-label="Your plan">
-      {onChange ? (
-        <>
-          <h2>Your plan</h2>
-          <div>
-            <div className="auth-plan__options" role="radiogroup" aria-label="Plan">
-              {PLANS.filter((p) => p.id !== "free").map((p) => (
-                <label key={p.id} className="auth-plan__option">
-                  <input
-                    type="radio"
-                    name="plan"
-                    checked={p.id === choice.plan}
-                    onChange={() => onChange({ ...choice, plan: p.id as PaidPlanId })}
-                  />
-                  <span><strong>{p.name}</strong>{p.credits} credits a month</span>
-                  <span><strong>${choice.yearly ? p.yearly : p.monthly}</strong>per month</span>
-                </label>
-              ))}
-            </div>
-            <label className="auth-check auth-plan__yearly">
-              <input
-                type="checkbox"
-                checked={choice.yearly}
-                onChange={(e) => onChange({ ...choice, yearly: e.target.checked })}
-              />
-              <span>Pay yearly and save 20%</span>
-            </label>
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="auth-plan__head">
-            <h2>{plan.name}</h2>
-            <span className="auth-plan__credits">{plan.credits} credits a month</span>
-          </div>
-          <p className="auth-plan__price">
-            <span className="auth-plan__amount">{perMonth}</span>
-            <span>per month<br />{billing}</span>
-          </p>
-        </>
+    <section className={`auth-plan${onChange ? " auth-plan--foldable" : ""}${open ? " is-open" : ""}`} aria-label="Your plan">
+      {onChange && (
+        <button type="button" className="auth-plan__fold" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(!open)}>
+          <strong>{plan.name}, {choice.yearly ? "yearly" : "monthly"}</strong>
+          <span>{due} today</span>
+          <span className="auth-plan__change">{open ? "Done" : "Change"}</span>
+        </button>
       )}
-      <ul className="auth-plan__covers">
-        {covers.map(([icon, amount, label]) => (
-          <li key={label}>
-            <span className="auth-plan__icon">
-              <svg viewBox="0 0 20 20" aria-hidden="true">{icon}</svg>
-            </span>
-            <span><strong>{amount}</strong> {label}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="auth-plan__due">
-        <p><span>Due today</span><span>{due}</span></p>
-        <p>Renews on {renews} for {due}. Cancel any time.</p>
+      <div id={bodyId} className="auth-plan__body">
+        {onChange ? (
+          <>
+            <h2>Your plan</h2>
+            <div>
+              <div className="auth-plan__options" role="radiogroup" aria-label="Plan">
+                {PLANS.filter((p) => p.id !== "free").map((p) => (
+                  <label key={p.id} className="auth-plan__option">
+                    <input
+                      type="radio"
+                      name="plan"
+                      checked={p.id === choice.plan}
+                      onChange={() => onChange({ ...choice, plan: p.id as PaidPlanId })}
+                    />
+                    <span><strong>{p.name}</strong>{p.credits} credits a month</span>
+                    <span><strong>${choice.yearly ? p.yearly : p.monthly}</strong>per month</span>
+                  </label>
+                ))}
+              </div>
+              <label className="auth-check auth-plan__yearly">
+                <input
+                  type="checkbox"
+                  checked={choice.yearly}
+                  onChange={(e) => onChange({ ...choice, yearly: e.target.checked })}
+                />
+                <span>Pay yearly and save ${yearlySaving(plan)}</span>
+              </label>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="auth-plan__head">
+              <h2>{plan.name}</h2>
+              <span className="auth-plan__credits">{plan.credits} credits a month</span>
+            </div>
+            <p className="auth-plan__price">
+              <span className="auth-plan__amount">{perMonth}</span>
+              <span>per month<br />{billing}</span>
+            </p>
+          </>
+        )}
+        <ul className="auth-plan__covers">
+          {covers.map(([icon, amount, label]) => (
+            <li key={label}>
+              <span className="auth-plan__icon">
+                <svg viewBox="0 0 20 20" aria-hidden="true">{icon}</svg>
+              </span>
+              <span><strong>{amount}</strong> {label}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="auth-plan__due">
+          <p><span>Due today</span><span>{due}</span></p>
+          <p>Renews on {renews} for {due}. Cancel any time.</p>
+        </div>
       </div>
     </section>
   );

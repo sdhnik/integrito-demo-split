@@ -2,7 +2,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import AuthCard, { AuthLayout } from "../components/auth/AuthCard";
 import { stay } from "../components/auth/stay";
 import PlanSummary from "../components/auth/PlanSummary";
-import { PLANS } from "../data/plans";
+import { FREE_COVERS, FREE_CREDITS, PLANS } from "../data/plans";
 import { PAGE_HASH, planHash, type PlanChoice } from "../page";
 
 /**
@@ -42,7 +42,7 @@ function emailError(email: string): string | undefined {
 }
 
 function Field({
-  id, label, type, autoComplete, value, onChange, error, hint, aside,
+  id, label, type, autoComplete, value, onChange, error, hint, met = false, aside,
 }: {
   id: string;
   label: string;
@@ -52,16 +52,15 @@ function Field({
   onChange: (value: string) => void;
   error?: ReactNode;
   hint?: string;
+  /** The hint's condition is fulfilled */
+  met?: boolean;
   aside?: ReactNode;
 }) {
   const [shown, setShown] = useState(false);
   const note = error || hint;
   return (
     <div className="auth-field">
-      <div className="auth-field__top">
-        <label htmlFor={id}>{label}</label>
-        {aside}
-      </div>
+      <label className="auth-field__label" htmlFor={id}>{label}</label>
       <div className="auth-field__box">
         <input
           id={id}
@@ -85,10 +84,13 @@ function Field({
         )}
       </div>
       {note && (
-        <p id={`${id}-note`} className={`auth-note${error ? " is-error" : ""}`} role={error ? "alert" : undefined}>
+        <p id={`${id}-note`} className={`auth-note${error ? " is-error" : met ? " is-met" : ""}`} role={error ? "alert" : undefined}>
+          {!error && met && <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" /></svg>}
           {note}
         </p>
       )}
+      {/* Shown beside the label, but after the input in the tab order */}
+      {aside && <div className="auth-field__aside">{aside}</div>}
     </div>
   );
 }
@@ -234,7 +236,7 @@ function SignupForm({ choice }: { choice: PlanChoice | null }) {
   const finish = () => (choice ? goToPayment(choice) : setDone(true));
   const loginHref = choice ? planHash("login", choice) : PAGE_HASH.login;
 
-  if (done) return <Done title="Your account is created" sub="You have 15 free credits every month." />;
+  if (done) return <Done title="Your account is created" sub={`You have ${FREE_CREDITS} free credits every month: ${FREE_COVERS}.`} />;
 
   const termsError = terms ? undefined : "Agree to continue.";
   const changeTerms = (v: boolean) => {
@@ -298,7 +300,7 @@ function SignupForm({ choice }: { choice: PlanChoice | null }) {
   return (
     <AuthCard
       title={choice ? `Create your account to\u00a0get\u00a0${planName(choice)}` : "Create your account"}
-      sub={choice ? NEXT_STEP : "15 free credits every month, no card needed."}
+      sub={choice ? NEXT_STEP : `${FREE_CREDITS} free credits every month: ${FREE_COVERS}. No card needed.`}
       aside={choice && <PlanSummary choice={choice} onChange={onPlan} />}
     >
       <Providers onPick={(p) => { setProvider(p); setErrors({}); }} />
@@ -310,7 +312,7 @@ function SignupForm({ choice }: { choice: PlanChoice | null }) {
         />
         <Field
           id="signup-password" label="Password" type="password" autoComplete="new-password"
-          value={password} error={errors.password} hint={`At least ${MIN_PASSWORD} characters`}
+          value={password} error={errors.password} hint={`At least ${MIN_PASSWORD} characters`} met={password.length >= MIN_PASSWORD}
           onChange={(v) => { setPassword(v); setErrors({ ...errors, password: undefined }); }}
         />
         <Checkbox checked={terms} onChange={changeTerms} error={errors.terms}>{TERMS}</Checkbox>

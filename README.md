@@ -14,7 +14,7 @@ npm run preview  # preview production build
 
 `#/login` and `#/signup` ([`src/pages/AuthPage.tsx`](src/pages/AuthPage.tsx)) are mocks: nothing typed there is sent or stored. Any email and password work. To show the errors, use the password `wrongpass` on Log in or the email `anna@example.com` on Sign up.
 
-"Get Starter" and "Get Pro" carry the plan in the address (`#/signup?plan=pro&billing=yearly`) and lead to `#/checkout` ([`src/pages/CheckoutPage.tsx`](src/pages/CheckoutPage.tsx)), also a mock. A demo step stands in for Stripe's page: no card fields, you choose how the payment ends. Any step opens directly with `&step=pay`, `confirming`, `success`, `slow` or `canceled`.
+"Get Starter" and "Get Pro" carry the plan in the address (`#/signup?plan=pro&billing=yearly`) and lead to `#/checkout` ([`src/pages/CheckoutPage.tsx`](src/pages/CheckoutPage.tsx)), also a mock. A demo step stands in for Stripe's page: no card fields, you choose how the payment ends. An address without a plan we sell (`#/checkout`, `#/signup?plan=team`) goes to the prices (`#/pricing`). Any step opens directly with `&step=pay`, `confirming`, `success`, `slow` or `canceled`.
 
 ## Rolling back the landings
 

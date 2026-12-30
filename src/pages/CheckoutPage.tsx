@@ -2,6 +2,7 @@ import { Fragment, useEffect, type ReactNode } from "react";
 import AuthCard, { AuthLayout } from "../components/auth/AuthCard";
 import PlanSummary from "../components/auth/PlanSummary";
 import { planTerms } from "../components/auth/planTerms";
+import { FREE_COVERS, FREE_CREDITS } from "../data/plans";
 import { PAGE_HASH, planHash, type CheckoutStep, type PlanChoice } from "../page";
 
 /**
@@ -110,6 +111,7 @@ function CheckoutPage({ choice, step, slow }: { choice: PlanChoice; step: Checko
         sub={`Your ${plan.credits} credits are ready to use. The receipt is on its way to your email.`}
         extra={
           <dl className="auth-receipt">
+            <dt>Plan</dt><dd>{plan.name}, billed {choice.yearly ? "yearly" : "monthly"}</dd>
             <dt>Paid today</dt><dd>{due}</dd>
             <dt>Credits</dt><dd>{plan.credits} a month</dd>
             <dt>Next payment</dt><dd>{renews}</dd>
@@ -141,7 +143,7 @@ function CheckoutPage({ choice, step, slow }: { choice: PlanChoice; step: Checko
       </Result>
     ),
     free: (
-      <Result icon="check" title="Your account is ready" sub="You are on the Free plan with 15 credits every month.">
+      <Result icon="check" title="Your account is ready" sub={`You are on the Free plan: ${FREE_CREDITS} credits every month, ${FREE_COVERS}.`}>
         <a className="auth-btn" href={home}>Start a check</a>
       </Result>
     ),

@@ -43,10 +43,18 @@ export function choiceFromHash(hash: string): PlanChoice | null {
   return { plan, yearly: params.get("billing") === "yearly" };
 }
 
+/** Paying, or signing up for a plan, needs a plan we sell. Without one the visitor is taken to the prices. */
+export const PRICING_HASH = "#/pricing";
+export function resolveHash(hash: string): string {
+  const page = pageFromHash(hash);
+  const wantsPlan = page === "checkout" || ((page === "login" || page === "signup") && hashParams(hash).has("plan"));
+  return wantsPlan && !choiceFromHash(hash) ? PRICING_HASH : hash;
+}
+
 export function checkoutFromHash(hash: string) {
   const params = hashParams(hash);
   return {
-    choice: choiceFromHash(hash) ?? ({ plan: "pro", yearly: false } satisfies PlanChoice),
+    choice: choiceFromHash(hash) as PlanChoice,
     step: STEPS.find((s) => s === params.get("step")) ?? "redirect",
     slow: params.get("result") === "slow",
   };
