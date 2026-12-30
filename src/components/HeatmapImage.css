@@ -44,7 +44,7 @@
   height: 100%;
   mix-blend-mode: hard-light;
   pointer-events: none;
-  transition: opacity 0.2s ease-out;
+  transition: opacity 0.35s ease-out;
 }
 
 /* Analyzing: a light band sweeps over a faint pixel grid */

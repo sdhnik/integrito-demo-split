@@ -32,6 +32,8 @@ function HeatmapImage({ src, alt, blobs = [], reveal = 1, scanning = false, fit 
   const uid = useId().replace(/:/g, "");
   const boxRef = useRef<HTMLDivElement>(null);
   const [ratio, setRatio] = useState(0);
+  /* The src that is on screen: the heatmap waits for it, so it never shows over an empty box */
+  const [shownSrc, setShownSrc] = useState("");
   const [frame, setFrame] = useState<CSSProperties | undefined>(undefined);
 
   /* Contain: size the frame to the picture so the heatmap never spills onto the letterbox */
@@ -63,6 +65,7 @@ function HeatmapImage({ src, alt, blobs = [], reveal = 1, scanning = false, fit 
         onLoad={(e) => {
           const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
           if (w && h) setRatio(w / h);
+          setShownSrc(src);
         }}
       />
       {blobs.length > 0 && (
@@ -71,7 +74,7 @@ function HeatmapImage({ src, alt, blobs = [], reveal = 1, scanning = false, fit 
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
           aria-hidden="true"
-          style={{ opacity: Math.max(0, Math.min(1, reveal)) }}
+          style={{ opacity: shownSrc === src ? Math.max(0, Math.min(1, reveal)) : 0 }}
         >
           <defs>
             {blobs.map((b, i) => (

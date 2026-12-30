@@ -1,9 +1,8 @@
 import { useState, type ReactNode } from "react";
-import { ORIGINAL_COPY } from "../copy";
 import "./Convenience.css";
 
 /**
- * "AI detection, but make it convenient" — 4 features.
+ * "AI detection, but make it convenient" — 5 features.
  * Desktop: list left, visual right that follows the selected feature.
  * Phone/tablet: accordion, visual sits inside the open item.
  */
@@ -34,7 +33,7 @@ function VisualScan() {
 }
 
 const MODELS = [
-  ["OpenAI", "GPT models"],
+  ["OpenAI", "ChatGPT"],
   ["Google", "Gemini"],
   ["Anthropic", "Claude"],
   ["xAI", "Grok"],
@@ -118,7 +117,7 @@ function VisualLanguages() {
 
 export type ConvenienceFeature = { title: string; body: string; visual: ReactNode };
 
-/** Part of the original wording; the short version covers it in the trust cards. See copy.ts */
+/** Only the models and companies named in the copy doc */
 const MULTI_MODEL: ConvenienceFeature = {
   title: "Multi-model detection",
   body: "Not only a ChatGPT detector! Our tool is trained and tested to recognize the most recent models by Google, Anthropic, OpenAI, and xAI, making it efficient regardless of whether you need a GPT detector, Gemini, or Claude Sonnet detection.",
@@ -131,7 +130,7 @@ export const TEXT_FEATURES: ConvenienceFeature[] = [
     body: "Highlighted sentences with potential AI traces, a probability score you interpret according to your task, all in one report you can download and share as a PDF.",
     visual: <VisualScan />,
   },
-  ...(ORIGINAL_COPY ? [MULTI_MODEL] : []),
+  MULTI_MODEL,
   {
     title: "Similarity Checker integration",
     body: "Content authenticity goes beyond AI detection. Text of human authorship but copied without crediting the source entails the same repercussions as AI cheating. Check for content origin in one click and get matching text flagged in the same report as AI writing detector results to make your workflow safe and efficient.",

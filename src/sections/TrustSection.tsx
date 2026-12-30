@@ -24,7 +24,7 @@ const TRUST_POINTS: TrustPoint[] = [
   {
     value: "7",
     title: "AI models tested",
-    body: "Trained on the latest models by OpenAI, Google, Anthropic, and xAI. Not only a ChatGPT detector.",
+    body: "Trained on the latest models by OpenAI, Google, Anthropic, and xAI.",
   },
 ];
 

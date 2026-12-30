@@ -69,23 +69,42 @@
   cursor: default;
 }
 
+/* A thin line to look at, 28px tall to grab */
 .reviews__progress {
   position: relative;
-  height: 3px;
-  margin-top: var(--space-4);
-  overflow: hidden;
+  height: 28px;
+  margin-top: var(--space-1);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.reviews__progress::before {
+  content: "";
+  position: absolute;
+  inset: 12px 0;
   background: var(--color-border);
   border-radius: 2px;
 }
 
 .reviews__progress span {
   position: absolute;
-  top: 0;
-  width: 25%;
-  height: 100%;
+  top: 11px;
+  height: 6px;
   background: var(--color-text);
-  border-radius: 2px;
-  transition: left 0.15s linear;
+  border-radius: 3px;
+  transition: top 0.15s ease, height 0.15s ease;
+}
+
+.reviews__progress:hover span,
+.reviews__progress.is-dragging span {
+  top: 10px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.reviews__progress.is-dragging {
+  cursor: grabbing;
 }
 
 .reviews__track {
@@ -168,7 +187,7 @@
   }
 
   .reviews__progress {
-    margin-top: var(--space-2);
+    margin-top: 0;
   }
 
   .reviews__card {
