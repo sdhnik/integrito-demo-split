@@ -3,17 +3,18 @@ import logoBlack from "../../assets/integrito-mark-black.svg";
 import logoWhite from "../../assets/integrito-mark-white.svg";
 import { BRAND_LEDE, BRAND_TITLE, TOOLS } from "../../data/brand";
 import { PAGE_HASH } from "../../page";
-import { getCurrentTheme } from "../../theme";
+import { applyTheme, getCurrentTheme } from "../../theme";
 import SpiralBackground from "../SpiralBackground";
+import ThemeButton from "../ThemeButton";
 import { stay } from "./stay";
 import "../../sections/Hero.css";
 import "./auth.css";
 
 /** Page around the log in, sign up and payment cards. With `pitch` the card shares the row with the brand copy, otherwise it is centred. */
 export function AuthLayout({ pitch = false, children }: { pitch?: boolean; children: ReactNode }) {
-  const [dark, setDark] = useState(() => getCurrentTheme() === "dark");
+  const [theme, setTheme] = useState(getCurrentTheme);
   useEffect(() => {
-    const sync = () => setDark(getCurrentTheme() === "dark");
+    const sync = () => setTheme(getCurrentTheme());
     window.addEventListener("integrito-theme", sync);
     return () => window.removeEventListener("integrito-theme", sync);
   }, []);
@@ -23,8 +24,9 @@ export function AuthLayout({ pitch = false, children }: { pitch?: boolean; child
       <SpiralBackground />
       <header className="auth__header">
         <a href={PAGE_HASH.text} aria-label="Integrito home">
-          <img src={dark ? logoWhite : logoBlack} alt="integrito" width={185} height={38} />
+          <img src={theme === "dark" ? logoWhite : logoBlack} alt="integrito" width={185} height={38} />
         </a>
+        <ThemeButton theme={theme} onChange={applyTheme} />
       </header>
       <main className={`auth__main${pitch ? "" : " auth__main--centered"}`}>
         {/* The brand block's copy in the landing's left column; hidden on small screens */}

@@ -1,0 +1,28 @@
+/* Theme is a minor function here: a plain icon, not a second filled button */
+.theme-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+  padding: 0;
+  color: var(--color-text-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--btn-radius);
+  cursor: pointer;
+}
+
+.theme-button:hover {
+  color: var(--color-text);
+}
+
+.theme-button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

@@ -39,6 +39,7 @@ html:has(.auth) {
 .auth__header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   min-height: calc(var(--btn-height) + 2 * var(--space-3));
   padding-inline: var(--shell-pad-x);
 }
