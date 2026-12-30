@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import Header from "./components/Header";
 import AuthPage from "./pages/AuthPage";
+import CheckoutPage from "./pages/CheckoutPage";
 import ImagePage from "./pages/ImagePage";
 import TextPage from "./pages/TextPage";
-import { PageContext, pageFromHash } from "./page";
+import { checkoutFromHash, choiceFromHash, PageContext, pageFromHash } from "./page";
 import "./App.css";
 
 const TITLES = {
@@ -11,17 +12,19 @@ const TITLES = {
   image: "Integrito — AI Image Detector",
   login: "Integrito — Log in",
   signup: "Integrito — Sign up",
+  checkout: "Integrito — Payment",
 };
 
-/** Two landings, AI Text Detector (#/) and AI Image Detector (#/image-detector), plus Log in (#/login) and Sign up (#/signup). */
+/** Two landings, AI Text Detector (#/) and AI Image Detector (#/image-detector), plus Log in (#/login), Sign up (#/signup) and paying for a plan (#/checkout). */
 function App() {
-  const [page, setPage] = useState(() => pageFromHash(window.location.hash));
+  const [hash, setHash] = useState(() => window.location.hash);
+  const page = pageFromHash(hash);
 
   useEffect(() => {
     /* Only route hashes ("#/…") switch pages; in-page anchors like "#top" don't */
     const sync = () => {
       const h = window.location.hash;
-      if (h === "" || h.startsWith("#/")) setPage(pageFromHash(h));
+      if (h === "" || h.startsWith("#/")) setHash(h);
     };
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
@@ -36,7 +39,9 @@ function App() {
     <PageContext.Provider value={page}>
       <div className="app" key={page}>
         {page === "login" || page === "signup" ? (
-          <AuthPage mode={page} />
+          <AuthPage mode={page} choice={choiceFromHash(hash)} />
+        ) : page === "checkout" ? (
+          <CheckoutPage {...checkoutFromHash(hash)} />
         ) : (
           <>
             <Header />
