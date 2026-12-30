@@ -4,6 +4,9 @@ export const MAX_DETECTION_WORDS = 1375;
 /** Approximate words per page for the Composer length estimate. */
 export const WORDS_PER_PAGE = 275;
 
+/** Billing unit: credits are counted per started 250 words. Not the page size. */
+export const WORDS_PER_CREDIT = 250;
+
 export const PAGE_ESTIMATE_HINT =
   "Estimated using 275 words per page. Actual document pages may vary.";
 

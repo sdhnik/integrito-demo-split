@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { formatNumber, WORDS_PER_PAGE } from "../utils/textMetrics";
+import { formatNumber, WORDS_PER_CREDIT } from "../utils/textMetrics";
 import InlineCta from "../components/InlineCta";
 import "./Pricing.css";
 
@@ -52,10 +52,10 @@ const PLANS: Plan[] = [
   },
 ];
 
-/** The most a plan covers if all credits go to one type of check: 1 credit = 1 page, similarity 2, image 3. */
+/** The most a plan covers if all credits go to one type of check: AI text 1 credit per 250 words, similarity 2, image 3. */
 function covers({ credits, wordsPerCheck }: Plan, kind: Kind): string[] {
-  const text = `Up to ${formatNumber(credits * WORDS_PER_PAGE)} words of AI text`;
-  const similarity = `Up to ${formatNumber(Math.floor(credits / 2) * WORDS_PER_PAGE)} words of similarity`;
+  const text = `Up to ${formatNumber(credits * WORDS_PER_CREDIT)} words of AI text`;
+  const similarity = `Up to ${formatNumber(Math.floor(credits / 2) * WORDS_PER_CREDIT)} words of similarity`;
   const image = `Up to ${Math.floor(credits / 3)} images`;
   const limit = `${formatNumber(wordsPerCheck)} words per text check`;
   return kind === "image" ? [image, text, similarity, limit] : [text, similarity, image, limit];
@@ -108,8 +108,8 @@ function Pricing({ kind = "text" }: { kind?: Kind }) {
         </ul>
         <p className="pricing__note">
           Every plan includes AI text, AI image and similarity checks. “Up to” is the most you get if all
-          credits go to one type of check. AI text takes 1 credit per page (275 words), similarity 2 credits
-          per page, an image 3 credits. Unused credits do not carry over.
+          credits go to one type of check. AI text takes 1 credit for every 250 words,
+          similarity 2 credits for every 250 words, an image 3 credits. Unused credits do not carry over.
         </p>
         <InlineCta
           title="Not sure which plan fits?"
