@@ -7,12 +7,12 @@ import "./BrandStrip.css";
 const TOOLS = [
   { name: "AI Text Detector", body: "See which sentences look AI-generated.", page: "text" },
   { name: "AI Image Detector", body: "See where the AI traces are in a picture.", page: "image" },
-  { name: "Plagiarism Checker", body: "Check originality in the same report.", page: null },
+  { name: "Similarity Checker", body: "Check originality in the same report.", page: null },
 ] as const;
 
 /**
  * Who Integrito is, right after the steps: logo, brand line and the three tools behind "all in one place".
- * The tool of the current page leads up to its check form; Plagiarism Checker has no page yet, so it is marked "Soon" and is not a link.
+ * The tool of the current page leads up to its check form; Similarity Checker has no landing page yet, so it is not a link.
  */
 function BrandStrip() {
   const current = usePage();
@@ -47,12 +47,11 @@ function BrandStrip() {
                   </span>
                 </a>
               ) : (
-                <div className="brand-strip__tool is-soon">
+                <div className="brand-strip__tool is-plain">
                   <div>
                     <h3>{t.name}</h3>
                     <p>{t.body}</p>
                   </div>
-                  <span className="soon-label">Soon</span>
                 </div>
               )}
             </li>

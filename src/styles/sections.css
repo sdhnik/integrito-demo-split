@@ -181,25 +181,3 @@
 .section--tint + .section {
   border-top-color: transparent;
 }
-
-/* Marks a feature that is not available yet */
-.soon-label {
-  display: inline-block;
-  box-sizing: border-box;
-  padding: 3px 11px;
-  font-size: 14px;
-  font-weight: var(--weight-semibold);
-  line-height: 20px;
-  letter-spacing: normal;
-  white-space: nowrap;
-  color: var(--color-text-muted);
-  background: var(--color-bg-elevated);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: 999px;
-}
-
-.soon-label--small {
-  padding: 1px 8px;
-  font-size: 12px;
-  line-height: 18px;
-}

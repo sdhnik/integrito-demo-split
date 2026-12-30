@@ -93,7 +93,7 @@ function VisualLanguages() {
   );
 }
 
-export type ConvenienceFeature = { title: string; body: string; visual: ReactNode; soon?: boolean };
+export type ConvenienceFeature = { title: string; body: string; visual: ReactNode };
 
 export const TEXT_FEATURES: ConvenienceFeature[] = [
   {
@@ -102,8 +102,7 @@ export const TEXT_FEATURES: ConvenienceFeature[] = [
     visual: <VisualScan />,
   },
   {
-    title: "Plagiarism checker integration",
-    soon: true,
+    title: "Similarity Checker integration",
     body: "Content authenticity goes beyond AI detection. Text of human authorship but copied without crediting the source entails the same repercussions as AI cheating. Check for content origin in one click and get matching text flagged in the same report as AI writing detector results to make your workflow safe and efficient.",
     visual: <VisualPlagiarism />,
   },
@@ -137,7 +136,7 @@ function FeatureList({ features }: { features: ConvenienceFeature[] }) {
                 aria-controls={`conv-panel-${i}`}
                 onClick={() => setActive(i)}
               >
-                <span className="convenience__title">{f.title}{f.soon && <> <span className="soon-label soon-label--small">Soon</span></>}</span>
+                <span className="convenience__title">{f.title}</span>
                 <span className="convenience__sign" aria-hidden="true" />
               </button>
               <div id={`conv-panel-${i}`} className="convenience__panel" hidden={!open}>

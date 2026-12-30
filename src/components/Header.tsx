@@ -142,7 +142,7 @@ function Header() {
             Log in
           </button>
           <button type="button" className={`site-header__signup${past ? " is-past" : ""}`}>
-            Start free trial
+            Start for free
           </button>
           <button type="button" className={`site-header__signup site-header__check${past ? " is-past" : ""}`} onClick={goToDetector}>
             {checkLabel}

@@ -39,7 +39,7 @@ function FinalCta({
               {page === "image" ? "Check your image" : "Check your text"}
             </button>
             <button type="button" className="final-cta__btn final-cta__btn--ghost">
-              Start free trial
+              Start for free
             </button>
           </div>
         </div>

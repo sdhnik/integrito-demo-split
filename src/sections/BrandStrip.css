@@ -59,7 +59,7 @@
   color: var(--color-brand);
 }
 
-.brand-strip__tools .is-soon h3 {
+.brand-strip__tools .is-plain h3 {
   color: var(--color-text);
 }
 

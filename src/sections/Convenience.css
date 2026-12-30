@@ -59,10 +59,6 @@
   letter-spacing: -0.02em;
 }
 
-.convenience__title .soon-label {
-  vertical-align: 3px;
-}
-
 .convenience__panel {
   padding: 0 0 var(--space-6);
 }

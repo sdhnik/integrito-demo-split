@@ -139,13 +139,29 @@
   border-color: var(--color-brand);
 }
 
+.pricing__credits {
+  margin: 0 0 var(--space-3);
+  padding-top: var(--space-5);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--weight-semibold);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.pricing__note {
+  max-width: 47.5rem;
+  margin: var(--space-5) 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--color-text-muted);
+}
+
 .pricing__features {
   display: grid;
   gap: var(--space-3);
   margin: 0;
-  padding: var(--space-5) 0 0;
+  padding: 0;
   list-style: none;
-  border-top: var(--border-width) solid var(--color-border);
   font-size: 15px;
   line-height: 22px;
 }
@@ -171,10 +187,6 @@
     grid-template-columns: minmax(0, 1fr);
     max-width: 32rem;
     margin-inline: auto;
-  }
-
-  .pricing__card.is-featured {
-    order: -1;
   }
 }
 

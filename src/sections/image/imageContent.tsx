@@ -157,14 +157,6 @@ export const IMAGE_SAFETY = [
   ["We protect our customers' data.", "Your submitted files are safe in accordance with our user data protection. We follow European data protection rules."],
 ] as const;
 
-/* ——— Pricing (SAMPLE) ——— */
-
-export const IMAGE_PLANS = [
-  { name: "Free", monthly: 0, yearly: 0, blurb: "Try the detector on a few images.", features: ["5 image checks per month", "Up to 10 MB per image", "Score and heatmap", "JPG, PNG, WebP"], cta: "Check your image", toDetector: true },
-  { name: "Pro", monthly: 14, yearly: 10, blurb: "For journalists, sellers and creators.", features: ["Unlimited image checks", "Photoshop edits detection", "PDF reports", "Check history", "AI text detector included"], cta: "Start free trial", featured: true },
-  { name: "Team", monthly: 39, yearly: 29, blurb: "For newsrooms, marketplaces and KYC teams.", features: ["Everything in Pro", "5 seats included", "Bulk checks", "Priority support"], cta: "Start free trial" },
-];
-
 /* ——— Reviews (SAMPLE) ——— */
 
 export const IMAGE_REVIEWS = [
@@ -179,7 +171,7 @@ export const IMAGE_REVIEWS = [
 
 export const IMAGE_FAQ: [string, string][] = [
   ["What is AI Image Detector?", "AI Image Detector helps to catch AI traces and AI manipulation in photos and images. The tool catches AI patterns at the pixel level beyond watermarking and obvious AI traits and spots AI signs not visible to the naked eye."],
-  ["Is AI Image Detector free to use?", "Some AI Image Detectors are free to use. Integrito AI Image Checker provides a free trial and flexible pricing options."],
+  ["Is AI Image Detector free to use?", "Some AI Image Detectors are free to use. The Integrito Free plan gives you 15 credits every month, enough for 5 images. Paid plans add more credits."],
   ["Does AI Image Detector work without watermarks or metadata?", "AI Image Checker goes beyond watermarks and metadata, analyzing the picture on pixel level and providing an accurate result even without AI watermarks."],
   ["What image formats can I check for AI?", "AI Image Detector supports the most common image formats: JPG, PNG and WebP, up to 10 MB per image."],
   ["Can AI Image Detector check real photos?", "Sure! You can use Integrito AI Image Detector for profile pictures, images on dating apps, photographs from news, or any other materials."],

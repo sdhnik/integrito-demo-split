@@ -216,7 +216,7 @@ function ResultsPreview() {
         </div>
         <InlineCta
           title="See the report for your own text"
-          text="Paste at least 100 words and get the score and highlights in seconds."
+          text="Paste at least 200 words and get the score and highlights in seconds."
         />
       </div>
     </section>
