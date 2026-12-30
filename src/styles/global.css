@@ -5,8 +5,6 @@
 
 html {
   background-color: var(--color-bg);
-  /* Short pages (log in) keep the room of the scrollbar, so nothing jumps sideways between pages */
-  scrollbar-gutter: stable;
   color-scheme: light dark;
   /*
     Do not set overflow-x here — it can force overflow-y to compute to auto
