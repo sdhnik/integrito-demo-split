@@ -15,7 +15,6 @@ import {
   IMAGE_AUDIENCES,
   IMAGE_FAQ,
   IMAGE_FEATURES,
-  IMAGE_PLANS,
   IMAGE_REVIEWS,
   IMAGE_SAFETY,
   IMAGE_TRUST_POINTS,
@@ -40,7 +39,7 @@ function ImagePage() {
         <ImageProblem />
         <ImageApi />
         <Safety title="Privacy first" lede="Your submitted files are safe in accordance with our user data protection." items={IMAGE_SAFETY} />
-        <Pricing plans={IMAGE_PLANS} />
+        <Pricing kind="image" />
         <Comparison />
         <Reviews reviews={IMAGE_REVIEWS} />
         <Faq title="Questions that actually matter" qa={IMAGE_FAQ} />

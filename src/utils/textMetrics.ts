@@ -4,6 +4,9 @@ export const MAX_DETECTION_WORDS = 3000;
 /** Approximate words per page for the Composer length estimate. */
 export const WORDS_PER_PAGE = 275;
 
+/** Billing unit: credits are counted per started 250 words. Not the page size. */
+export const WORDS_PER_CREDIT = 250;
+
 export const PAGE_ESTIMATE_HINT =
   "Estimated using 275 words per page. Actual document pages may vary.";
 
@@ -68,4 +71,9 @@ export function formatPageEstimate(pages: number): string {
 
 export function isOverDetectionWordLimit(wordCount: number): boolean {
   return wordCount > MAX_DETECTION_WORDS;
+}
+
+/** Large numbers with a non-breaking space between thousands: 55 000. */
+export function formatNumber(n: number): string {
+  return n.toLocaleString("en-US").replace(/,/g, "\u00a0");
 }

@@ -129,7 +129,7 @@ const FEATURES: ConvenienceFeature[] = [
     visual: <VisualModels />,
   },
   {
-    title: "Plagiarism checker integration",
+    title: "Similarity Checker integration",
     body: "Content authenticity goes beyond AI detection. Text of human authorship but copied without crediting the source entails the same repercussions as AI cheating. Check for content origin in one click and get matching text flagged in the same report as AI writing detector results to make your workflow safe and efficient.",
     visual: <VisualPlagiarism />,
   },

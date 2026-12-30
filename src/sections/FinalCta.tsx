@@ -6,7 +6,7 @@ import "./FinalCta.css";
 
 /** Closing CTA from the doc (with the first-screen spiral) + site footer (structure after Pangram; product links are live, the rest are placeholders). */
 const FOOTER = [
-  ["Products", ["AI Text Detector", "AI Image Detector", "Plagiarism Checker"]],
+  ["Products", ["AI Text Detector", "AI Image Detector", "Similarity Checker"]],
   ["Integrations", ["Browser extension", "Google Docs add-on", "LMS integrations", "API"]],
   ["Company", ["About", "Pricing", "Contact", "Blog"]],
 ] as const;

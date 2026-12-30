@@ -14,7 +14,7 @@ const COLS = [
 ] as const;
 
 /* Functionality from the doc as a check matrix: only what can be compared */
-const FEATURES = ["AI text", "AI image", "Plagiarism"] as const;
+const FEATURES = ["AI text", "AI image", "Similarity"] as const;
 
 /* langs: full list from the doc; tips: full doc wording behind a shortened cell */
 type Row = {
@@ -30,7 +30,7 @@ const ROWS: Row[] = [
   {
     name: "Integrito",
     us: true,
-    cells: ["99.23% recall, sentence", "0.00% document", "", "English, Spanish"],
+    cells: ["99.23% recall, sentence", "0.00% document", "Free plan · from $11.99/mo", "English, Spanish"],
     tips: [
       "99.23% of sentences correctly classified across the seven most recent LLMs we tested.",
       "0 of 2,805 human-authored documents wrongly flagged. At sentence level, 1.04%.",
@@ -112,7 +112,7 @@ function Comparison() {
                       ) : r.tips?.[i] ? (
                         <Tip content={r.tips[i]}>{cell}</Tip>
                       ) : (
-                        cell || <span className="placeholder-note">Price to be added</span>
+                        cell
                       )}
                     </td>
                   ))}

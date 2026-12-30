@@ -14,7 +14,7 @@ import "./Header.css";
 const NAV_ITEMS: { id: string; label: string; page?: PageKind }[] = [
   { id: "ai-text", label: "AI Text Detector", page: "text" },
   { id: "ai-image", label: "AI Image Detector", page: "image" },
-  { id: "plagiarism", label: "Plagiarism Checker" },
+  { id: "plagiarism", label: "Similarity Checker" },
 ];
 
 /**
