@@ -394,20 +394,20 @@
 .auth-card--plan {
   display: grid;
   grid-template: "head plan" auto "body plan" 1fr / minmax(0, 1fr) 384px;
-  max-width: 920px;
+  max-width: 824px;
   padding: 0;
   overflow: hidden;
 }
 
 .auth-card--plan .auth-card__head {
   grid-area: head;
-  padding: var(--space-6) 40px 0;
+  padding: var(--space-6) var(--space-6) 0;
 }
 
 .auth-card--plan .auth-card__body {
   grid-area: body;
   margin: 0;
-  padding: var(--space-5) 40px var(--space-6);
+  padding: var(--space-5) var(--space-6) var(--space-6);
 }
 
 .auth-card__title {

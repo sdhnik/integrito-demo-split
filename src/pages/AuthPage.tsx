@@ -146,8 +146,11 @@ function Providers({ onPick }: { onPick: (provider: Provider) => void }) {
 const NEXT_STEP = "Step 1 of 2. Payment is the next step.";
 const planName = (choice: PlanChoice) => PLANS.find((p) => p.id === choice.plan)?.name;
 /** The plan lives in the address, so a change there replaces the entry instead of adding to the history. */
-const changePlan = (page: "login" | "signup") => (choice: PlanChoice) =>
-  window.location.replace(planHash(page, choice));
+const changePlan = (page: "login" | "signup") => (choice: PlanChoice) => {
+  /* Announced by hand: the browser's own event comes a moment later, and the radio would flick back meanwhile */
+  window.history.replaceState(null, "", planHash(page, choice));
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+};
 const goToPayment = (choice: PlanChoice) => {
   window.location.hash = planHash("checkout", choice);
 };
@@ -195,7 +198,7 @@ function LoginForm({ choice }: { choice: PlanChoice | null }) {
 
   return (
     <AuthCard
-      title={choice ? `Log in to get ${planName(choice)}` : "Log in"}
+      title={choice ? `Log in to\u00a0get\u00a0${planName(choice)}` : "Log in"}
       sub={choice && NEXT_STEP}
       aside={choice && <PlanSummary choice={choice} onChange={onPlan} />}
     >
@@ -294,7 +297,7 @@ function SignupForm({ choice }: { choice: PlanChoice | null }) {
 
   return (
     <AuthCard
-      title={choice ? `Create your account to get ${planName(choice)}` : "Create your account"}
+      title={choice ? `Create your account to\u00a0get\u00a0${planName(choice)}` : "Create your account"}
       sub={choice ? NEXT_STEP : "15 free credits every month, no card needed."}
       aside={choice && <PlanSummary choice={choice} onChange={onPlan} />}
     >
