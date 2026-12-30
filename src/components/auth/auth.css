@@ -10,8 +10,6 @@ html:has(.auth) {
   --auth-ok: #1f7a4d;
   /* Edges of fields: at least 3:1 against the card, the common border colour is too pale for that */
   --auth-control: #8b8b83;
-  /* Where every card starts, whatever is in it: errors and new steps must not move its top */
-  --auth-top: clamp(16px, 28px + (100svh - 900px) * 0.4, 120px);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -66,14 +64,13 @@ html:has(.auth) {
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-  align-items: start;
+  /* Changes of height are smoothed in useSmoothCentering.ts */
+  align-items: center;
   gap: var(--space-10);
-  padding: var(--auth-top) var(--shell-pad-x) var(--space-6);
+  padding: var(--space-4) var(--shell-pad-x) var(--space-6);
 }
 
 .auth__pitch {
-  /* Its title starts level with the title in the card */
-  padding-top: var(--space-6);
   max-width: 27rem;
 }
 
@@ -315,6 +312,7 @@ html:has(.auth) {
 }
 
 .auth-note a {
+  white-space: nowrap;
   font-weight: var(--weight-semibold);
   text-decoration: underline;
   text-underline-offset: 4px;

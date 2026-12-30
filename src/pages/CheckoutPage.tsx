@@ -10,7 +10,8 @@ import { PAGE_HASH, planHash, type CheckoutStep, type PlanChoice } from "../page
  * A mock: no payment happens. The "pay" step stands in for Stripe's page: no card fields, only a choice of how the payment ends.
  * After payment the canvas shows the cabinet around the result; the cabinet is not in this prototype, so the result stands alone.
  */
-const REDIRECT_MS = 2500;
+/** Long enough to press "Not now" after the card has settled */
+const REDIRECT_MS = 3500;
 const CONFIRM_MS = 3000;
 
 function Working({ children }: { children: string }) {

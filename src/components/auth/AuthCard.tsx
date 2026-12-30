@@ -7,6 +7,7 @@ import { applyTheme, getCurrentTheme } from "../../theme";
 import SpiralBackground from "../SpiralBackground";
 import ThemeButton from "../ThemeButton";
 import { stay } from "./stay";
+import { useSmoothCentering } from "./useSmoothCentering";
 import "../../sections/Hero.css";
 import "./auth.css";
 
@@ -19,6 +20,9 @@ export function AuthLayout({ pitch = false, children }: { pitch?: boolean; child
     return () => window.removeEventListener("integrito-theme", sync);
   }, []);
 
+  const main = useRef<HTMLElement>(null);
+  useSmoothCentering(main);
+
   return (
     <div className="auth">
       <SpiralBackground />
@@ -28,7 +32,7 @@ export function AuthLayout({ pitch = false, children }: { pitch?: boolean; child
         </a>
         <ThemeButton theme={theme} onChange={applyTheme} />
       </header>
-      <main className={`auth__main${pitch ? "" : " auth__main--centered"}`}>
+      <main ref={main} className={`auth__main${pitch ? "" : " auth__main--centered"}`}>
         {/* The brand block's copy in the landing's left column; hidden on small screens */}
         {pitch && (
           <div className="auth__pitch">

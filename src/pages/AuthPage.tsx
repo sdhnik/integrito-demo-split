@@ -287,7 +287,7 @@ function SignupForm({ choice }: { choice: PlanChoice | null }) {
     const taken = email.trim().toLowerCase() === DEMO_EMAIL;
     const next: Errors = {
       email: taken
-        ? <>This email already has an account. <a href={loginHref}>Log in</a></>
+        ? <>We couldn't create an account with this email. Try <a href={loginHref}>logging in</a> or resetting your password.</>
         : emailError(email),
       password: password.length < MIN_PASSWORD ? `Too short. Use at least ${MIN_PASSWORD} characters.` : undefined,
       terms: termsError,
