@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type Reac
 import logoBlack from "../assets/integrito-mark-black.svg";
 import logoWhite from "../assets/integrito-mark-white.svg";
 import SpiralBackground from "../components/SpiralBackground";
+import { BRAND_LEDE, BRAND_TITLE, TOOLS } from "../data/brand";
 import { PAGE_HASH } from "../page";
 import { getCurrentTheme } from "../theme";
 import "../sections/Hero.css";
@@ -329,10 +330,18 @@ function AuthPage({ mode }: { mode: "login" | "signup" }) {
         </a>
       </header>
       <main className="auth__main">
-        {/* The landing's closing line in the landing's left column; hidden on small screens */}
-        <div className="auth__pitch hero-copy hero-copy--compact">
-          <p className="hero-copy__title auth__title">Always authentic. Always efficient.</p>
-          <p className="hero-copy__lede editorial-lede">AI and originality detection, all in one place.</p>
+        {/* The brand block's copy in the landing's left column; hidden on small screens */}
+        <div className="auth__pitch">
+          <p className="hero-copy__title auth__title">{BRAND_TITLE}</p>
+          <p className="auth__lede">{BRAND_LEDE}</p>
+          <ul className="auth__tools">
+            {TOOLS.map((t) => (
+              <li key={t.name}>
+                <strong>{t.name}</strong>
+                <span>{t.body}</span>
+              </li>
+            ))}
+          </ul>
         </div>
         {mode === "login" ? <LoginForm /> : <SignupForm />}
       </main>

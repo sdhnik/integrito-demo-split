@@ -1,14 +1,9 @@
 import logoBlack from "../assets/integrito-mark-black.svg";
 import logoWhite from "../assets/integrito-mark-white.svg";
 import { goToDetector } from "../components/InlineCta";
+import { BRAND_LEDE, BRAND_TITLE, TOOLS } from "../data/brand";
 import { PAGE_HASH, usePage } from "../page";
 import "./BrandStrip.css";
-
-const TOOLS = [
-  { name: "AI Text Detector", body: "See which sentences look AI-generated.", page: "text" },
-  { name: "AI Image Detector", body: "See where the AI traces are in a picture.", page: "image" },
-  { name: "Similarity Checker", body: "Check originality in the same report.", page: null },
-] as const;
 
 /**
  * Who Integrito is, right after the steps: logo, brand line and the three tools behind "all in one place".
@@ -22,9 +17,9 @@ function BrandStrip() {
         <img className="brand-strip__logo brand-strip__logo--light" src={logoBlack} alt="integrito" width={185} height={38} />
         <img className="brand-strip__logo brand-strip__logo--dark" src={logoWhite} alt="integrito" width={185} height={38} />
         <h2 id="brand-strip-heading" className="section__title brand-strip__title">
-          AI and originality detection, all in one place.
+          {BRAND_TITLE}
         </h2>
-        <p className="brand-strip__lede">Try Integrito to ensure your world is real.</p>
+        <p className="brand-strip__lede">{BRAND_LEDE}</p>
         <ul className="brand-strip__tools">
           {TOOLS.map((t) => (
             <li key={t.name}>
