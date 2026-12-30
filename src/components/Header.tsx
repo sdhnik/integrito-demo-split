@@ -138,12 +138,12 @@ function Header() {
         </div>
 
         <div className="site-header__actions">
-          <button type="button" className="site-header__login">
+          <a className="site-header__login" href={PAGE_HASH.login}>
             Log in
-          </button>
-          <button type="button" className={`site-header__signup${past ? " is-past" : ""}`}>
+          </a>
+          <a className={`site-header__signup${past ? " is-past" : ""}`} href={PAGE_HASH.signup}>
             Start for free
-          </button>
+          </a>
           <button type="button" className={`site-header__signup site-header__check${past ? " is-past" : ""}`} onClick={goToDetector}>
             {checkLabel}
           </button>
@@ -210,9 +210,9 @@ function Header() {
           >
             {checkLabel}
           </button>
-          <button type="button" className="site-header__drawer-login">
+          <a className="site-header__drawer-login" href={PAGE_HASH.login}>
             Log in
-          </button>
+          </a>
         </div>
       </div>
     </header>

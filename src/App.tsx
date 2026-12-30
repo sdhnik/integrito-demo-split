@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import Header from "./components/Header";
+import AuthPage from "./pages/AuthPage";
 import ImagePage from "./pages/ImagePage";
 import TextPage from "./pages/TextPage";
 import { PageContext, pageFromHash } from "./page";
@@ -8,9 +9,11 @@ import "./App.css";
 const TITLES = {
   text: "Integrito — AI Text Detector",
   image: "Integrito — AI Image Detector",
+  login: "Integrito — Log in",
+  signup: "Integrito — Sign up",
 };
 
-/** Two landings: AI Text Detector (#/) and AI Image Detector (#/image-detector). */
+/** Two landings, AI Text Detector (#/) and AI Image Detector (#/image-detector), plus Log in (#/login) and Sign up (#/signup). */
 function App() {
   const [page, setPage] = useState(() => pageFromHash(window.location.hash));
 
@@ -32,8 +35,14 @@ function App() {
   return (
     <PageContext.Provider value={page}>
       <div className="app" key={page}>
-        <Header />
-        {page === "image" ? <ImagePage /> : <TextPage />}
+        {page === "login" || page === "signup" ? (
+          <AuthPage mode={page} />
+        ) : (
+          <>
+            <Header />
+            {page === "image" ? <ImagePage /> : <TextPage />}
+          </>
+        )}
       </div>
     </PageContext.Provider>
   );

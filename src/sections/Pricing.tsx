@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ORIGINAL_COPY } from "../copy";
 import { formatNumber, WORDS_PER_CREDIT } from "../utils/textMetrics";
+import { PAGE_HASH } from "../page";
 import InlineCta from "../components/InlineCta";
 import "./Pricing.css";
 
@@ -96,7 +97,11 @@ function Pricing({ kind = "text" }: { kind?: Kind }) {
                     {price === 0 ? "forever" : yearly ? `/ month, $${p.billed} billed yearly` : "/ month"}
                   </span>
                 </p>
-                <button type="button" className="pricing__cta">{p.cta}</button>
+                {p.monthly === 0 ? (
+                  <a className="pricing__cta" href={PAGE_HASH.signup}>{p.cta}</a>
+                ) : (
+                  <button type="button" className="pricing__cta">{p.cta}</button>
+                )}
                 <p className="pricing__credits">{p.credits} credits every month</p>
                 <ul className="pricing__features">
                   {covers(p, kind).map((f) => (

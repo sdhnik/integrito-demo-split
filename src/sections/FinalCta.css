@@ -39,6 +39,9 @@
 }
 
 .final-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: var(--btn-height);
   padding: 0 var(--space-8);
   font: var(--weight-semibold) var(--btn-text) / 20px var(--font-sans);

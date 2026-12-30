@@ -39,9 +39,9 @@ function FinalCta({
             <button type="button" className="final-cta__btn" onClick={goToDetector}>
               {page === "image" ? (ORIGINAL_COPY ? "Check an image" : "Check your image") : "Check your text"}
             </button>
-            <button type="button" className="final-cta__btn final-cta__btn--ghost">
+            <a className="final-cta__btn final-cta__btn--ghost" href={PAGE_HASH.signup}>
               Start for free
-            </button>
+            </a>
           </div>
         </div>
       </section>

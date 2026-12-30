@@ -123,6 +123,9 @@
 }
 
 .pricing__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: var(--btn-height);
   margin-bottom: var(--space-6);
   font: var(--weight-semibold) var(--btn-text) / 20px var(--font-sans);

@@ -10,11 +10,17 @@ npm run build    # typecheck + production build
 npm run preview  # preview production build
 ```
 
+## Log in and Sign up
+
+`#/login` and `#/signup` ([`src/pages/AuthPage.tsx`](src/pages/AuthPage.tsx)) are mocks: nothing typed there is sent or stored. Any email and password work. To show the errors, use the password `wrongpass` on Log in or the email `anna@example.com` on Sign up.
+
 ## Rolling back the landings
 
 Nothing here changes the site until it is pushed to `main`.
 
 **Only the text** (new design, wording from before the design review): in [`src/copy.ts`](src/copy.ts) set `DEFAULT_COPY` to `"original"` and push. To preview it first, open the site with `?copy=original` before the `#`, for example `https://sdhnik.github.io/integrito-demo-split/?copy=original#/image-detector`. Plans, credits, limits and the name "Similarity Checker" are the same in both versions.
+
+The rollback below also removes the Log in and Sign up pages, because it replaces all of `src`.
 
 **The whole old version** (design and text, commit `2784656`), with the current plans and the name "Similarity Checker". Everything else in it is as it was before the review (commit `61620ba`):
 

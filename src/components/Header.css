@@ -109,6 +109,9 @@
 }
 
 .site-header__signup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: var(--btn-height);
   padding: 0 var(--space-4);
   font-family: var(--font-sans);
@@ -128,7 +131,7 @@
   background-color: var(--color-accent-hover);
 }
 
-.site-header__check {
+.site-header__signup.site-header__check {
   display: none;
 }
 
@@ -181,8 +184,8 @@
     display: none;
   }
 
-  .site-header__check.is-past {
-    display: block;
+  .site-header__signup.site-header__check.is-past {
+    display: inline-flex;
   }
 
   .site-header__logo {
@@ -304,6 +307,9 @@
   }
 
   .site-header__drawer-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     min-height: var(--btn-height);
     font: var(--weight-semibold) var(--btn-text) / var(--leading-ui) var(--font-sans);
     color: var(--color-text);
