@@ -1,4 +1,4 @@
-/* Log in and Sign up: form card on the left, the landing's spiral on the right */
+/* Log in and Sign up: the first screen of the landings, with the form where the check window is */
 .auth {
   --auth-error: #b3302f;
   position: relative;
@@ -24,6 +24,10 @@
 .auth__main,
 .auth__footer {
   position: relative;
+  /* Same wrapper as the landings: content never runs wider than --content-max */
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
 }
 
 .auth__header {
@@ -41,9 +45,15 @@
 
 .auth__main {
   flex: 1;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
   align-items: center;
-  padding: var(--space-4) var(--shell-pad-x) var(--space-6) clamp(4rem, 12.5vw, 11.25rem);
+  gap: var(--space-10);
+  padding: var(--space-4) var(--shell-pad-x) var(--space-6);
+}
+
+.auth__title {
+  max-width: 34rem;
 }
 
 .auth-card {
@@ -340,7 +350,12 @@
     height: 22px;
   }
 
+  .auth__pitch {
+    display: none;
+  }
+
   .auth__main {
+    display: flex;
     justify-content: center;
     padding: 20px var(--shell-pad-x) var(--space-6);
   }

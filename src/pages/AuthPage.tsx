@@ -4,6 +4,7 @@ import logoWhite from "../assets/integrito-mark-white.svg";
 import SpiralBackground from "../components/SpiralBackground";
 import { PAGE_HASH } from "../page";
 import { getCurrentTheme } from "../theme";
+import "../sections/Hero.css";
 import "./AuthPage.css";
 
 /**
@@ -327,7 +328,14 @@ function AuthPage({ mode }: { mode: "login" | "signup" }) {
           <img src={dark ? logoWhite : logoBlack} alt="integrito" width={185} height={38} />
         </a>
       </header>
-      <main className="auth__main">{mode === "login" ? <LoginForm /> : <SignupForm />}</main>
+      <main className="auth__main">
+        {/* The landing's closing line in the landing's left column; hidden on small screens */}
+        <div className="auth__pitch hero-copy hero-copy--compact">
+          <p className="hero-copy__title auth__title">Always authentic. Always efficient.</p>
+          <p className="hero-copy__lede editorial-lede">AI and originality detection, all in one place.</p>
+        </div>
+        {mode === "login" ? <LoginForm /> : <SignupForm />}
+      </main>
       <footer className="auth__footer">
         {["Terms", "Privacy", "Refund policy"].map((label) => (
           <a key={label} href="#top" onClick={stay}>{label}</a>
